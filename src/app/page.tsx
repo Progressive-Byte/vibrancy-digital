@@ -1,5 +1,19 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/hero";
+import { AiSpotlight } from "@/components/landing/ai-spotlight";
+import { Faq } from "@/components/landing/faq";
+import { FinalCta } from "@/components/landing/final-cta";
+import { Footer } from "@/components/landing/footer";
+import { Hero } from "@/components/landing/hero";
+import { Insights } from "@/components/landing/insights";
+import { LogoStrip, Positioning } from "@/components/landing/intro-sections";
+import { Partners } from "@/components/landing/partners";
+import { ProcessStaircase } from "@/components/landing/process-staircase";
+import { Results } from "@/components/landing/results";
+import { SelectedWork } from "@/components/landing/selected-work";
+import { ServicesCarousel } from "@/components/landing/services-carousel";
+import { Team } from "@/components/landing/team";
+import { Testimonials } from "@/components/landing/testimonials";
+import { WhyVibrancy } from "@/components/landing/why-vibrancy";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,8 +31,23 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
+    <main>
       <Hero />
+      <LogoStrip />
+      <Positioning />
+      <ServicesCarousel />
+      <SelectedWork />
+      <AiSpotlight />
+      <Results />
+      <ProcessStaircase />
+      <Partners />
+      <WhyVibrancy />
+      <Team />
+      <Testimonials />
+      <Insights />
+      <Faq />
+      <FinalCta />
+      <Footer />
     </main>
   );
 }

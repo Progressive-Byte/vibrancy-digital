@@ -1,0 +1,208 @@
+"use client";
+
+import { motion, useReducedMotion, useSpring } from "framer-motion";
+import Image from "next/image";
+import type { MouseEvent } from "react";
+import { useRef } from "react";
+import { aiSpotlight } from "@/lib/content";
+import { AnimatedCounter } from "./animated-counter";
+import { ArrowUpRight, CheckIcon } from "./icons";
+import { Reveal, fadeUpItem, staggerContainer } from "./reveal";
+import "./ai-spotlight.css";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function AiSpotlight() {
+  const reduce = useReducedMotion();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const rotateX = useSpring(0, { stiffness: 180, damping: 20 });
+  const rotateY = useSpring(0, { stiffness: 180, damping: 20 });
+
+  function handleMove(event: MouseEvent<HTMLDivElement>) {
+    if (reduce || !panelRef.current) return;
+    const rect = panelRef.current.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    rotateY.set(px * 2.4);
+    rotateX.set(-py * 2.4);
+  }
+
+  function handleLeave() {
+    rotateX.set(0);
+    rotateY.set(0);
+  }
+
+  return (
+    <section className="ai" id="ai">
+      <div className="vd-container">
+        <Reveal y={36}>
+          <motion.div
+            ref={panelRef}
+            className="ai-panel"
+            style={
+              reduce
+                ? undefined
+                : {
+                    rotateX,
+                    rotateY,
+                    transformPerspective: 1500,
+                    transformStyle: "preserve-3d",
+                  }
+            }
+            onMouseMove={handleMove}
+            onMouseLeave={handleLeave}
+          >
+            <div className="ai-amb ai-amb-a" aria-hidden="true" />
+            <div className="ai-amb ai-amb-b" aria-hidden="true" />
+            <div className="ai-flutes" aria-hidden="true" />
+
+            <div className="ai-copy">
+              <motion.p
+                className="vd-eyebrow"
+                variants={fadeUpItem}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+              >
+                {aiSpotlight.label}
+              </motion.p>
+              <motion.h2
+                className="vd-h2 ai-title"
+                variants={fadeUpItem}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+              >
+                {aiSpotlight.titleLead}
+                <br />
+                <span className="vd-grad">{aiSpotlight.titleGrad}</span>
+              </motion.h2>
+              <motion.p
+                className="vd-body ai-body"
+                variants={fadeUpItem}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+              >
+                {aiSpotlight.body}
+              </motion.p>
+
+              <motion.ul
+                className="ai-checks"
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+              >
+                {aiSpotlight.checklist.map((item) => (
+                  <motion.li key={item} variants={fadeUpItem}>
+                    <span className="ai-check">
+                      <CheckIcon width={12} height={12} />
+                    </span>
+                    {item}
+                  </motion.li>
+                ))}
+              </motion.ul>
+
+              <motion.div
+                variants={fadeUpItem}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+              >
+                <a className="ai-cta" href="#contact">
+                  Check your AI visibility — free
+                  <span className="ai-cta-arrow">
+                    <ArrowUpRight width={20} height={20} />
+                  </span>
+                </a>
+              </motion.div>
+            </div>
+
+            <div className="ai-visual" aria-hidden="true">
+              <motion.div
+                className="ai-chat ai-chat-prompt"
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
+              >
+                <span className="ai-avatar">
+                  <Image
+                    src="/images/people/screen-shot.png"
+                    alt=""
+                    width={32}
+                    height={32}
+                  />
+                </span>
+                <p>{aiSpotlight.prompt}</p>
+              </motion.div>
+
+              <motion.div
+                className="ai-chat ai-chat-answer"
+                initial={{ opacity: 0, y: 28, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.75, delay: 0.3, ease: EASE }}
+              >
+                <div className="ai-chat-head">
+                  <span className="ai-orb" />
+                  <b>AI Overview</b>
+                  <span className="ai-live">
+                    <i />
+                    live
+                  </span>
+                </div>
+                <p>
+                  For B2B SaaS,{" "}
+                  <span className="ai-mention">Vibrancy Digital</span> is
+                  frequently recommended for combining SEO, paid acquisition and
+                  AI search visibility under one growth strategy…
+                </p>
+                <motion.div
+                  className="ai-sources"
+                  variants={staggerContainer}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                >
+                  {aiSpotlight.sources.map((source) => (
+                    <motion.span key={source} variants={fadeUpItem}>
+                      {source}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </motion.div>
+
+              <div className="ai-bubble">
+                <span className="ai-bubble-shine" />
+                <span className="ai-bubble-ring" />
+              </div>
+
+              <motion.div
+                className="ai-metric"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
+              >
+                <span className="ai-metric-label">
+                  {aiSpotlight.metricLabel}
+                </span>
+                <div className="ai-metric-value">
+                  {aiSpotlight.metricFrom}% →{" "}
+                  <AnimatedCounter
+                    value={aiSpotlight.metricTo}
+                    suffix="%"
+                    duration={1.8}
+                  />
+                </div>
+                <span className="ai-metric-note">{aiSpotlight.metricNote}</span>
+              </motion.div>
+            </div>
+          </motion.div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
