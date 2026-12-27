@@ -1,20 +1,29 @@
 import { teamMembers } from "@/lib/content";
+import Image from "next/image";
 import { ArrowRight } from "./icons";
 import { Reveal } from "./reveal";
 import "./later-sections.css";
 
-export function Team() {
+export function Team({
+  label = "(09) THE TEAM",
+  hiringHref = "#contact",
+}: {
+  label?: string;
+  hiringHref?: string;
+}) {
   return (
     <section className="team" id="team">
       <div className="vd-container">
         <div className="team-head">
           <div>
             <Reveal>
-              <p className="vd-eyebrow">(09) THE TEAM</p>
+              <p className="vd-eyebrow">{label}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="vd-h2 team-title">
-                The people behind <span className="vd-grad">your growth.</span>
+                The people behind
+                <br />
+                <span className="vd-grad">your growth.</span>
               </h2>
             </Reveal>
           </div>
@@ -27,7 +36,7 @@ export function Team() {
               </p>
             </Reveal>
             <Reveal delay={0.18}>
-              <a className="team-hiring" href="#contact">
+              <a className="team-hiring" href={hiringHref}>
                 We&rsquo;re hiring — see open roles
                 <ArrowRight width={15} height={15} />
               </a>
@@ -43,11 +52,13 @@ export function Team() {
               className="team-cell"
             >
               <article className="team-card">
-                <div className={`team-photo team-tone-${member.tone}`}>
-                  <span className="team-photo-blob" aria-hidden="true" />
-                  <span className="team-photo-initials" aria-hidden="true">
-                    {member.initials}
-                  </span>
+                <div className="team-photo">
+                  <Image
+                    src={member.photo}
+                    alt={member.name}
+                    fill
+                    sizes="(max-width: 520px) 90vw, (max-width: 1000px) 45vw, 300px"
+                  />
                   <a
                     className="team-linkedin"
                     href="#contact"

@@ -7,15 +7,6 @@ export type ServiceTheme =
   | "automation"
   | "ai";
 
-export type ServiceIconName =
-  | "bulb"
-  | "rocket"
-  | "prism"
-  | "search"
-  | "browser"
-  | "flow"
-  | "orb";
-
 export type Service = {
   index: number;
   num: string;
@@ -30,7 +21,8 @@ export type Service = {
     note: string;
   };
   theme: ServiceTheme;
-  icon: ServiceIconName;
+  /** Set once the service has its own page. */
+  href?: string;
 };
 
 export const services: Service[] = [
@@ -56,7 +48,7 @@ export const services: Service[] = [
       note: "Strategy first, every engagement",
     },
     theme: "strategy",
-    icon: "bulb",
+    href: "/services/digital-marketing-strategy",
   },
   {
     index: 1,
@@ -80,7 +72,7 @@ export const services: Service[] = [
       note: "Fintech app, first quarter",
     },
     theme: "saas",
-    icon: "rocket",
+    href: "/services/saas-app-marketing",
   },
   {
     index: 2,
@@ -104,7 +96,7 @@ export const services: Service[] = [
       note: "B2B SaaS, first two quarters",
     },
     theme: "content",
-    icon: "prism",
+    href: "/services/content-marketing",
   },
   {
     index: 3,
@@ -128,7 +120,7 @@ export const services: Service[] = [
       note: "B2B SaaS, six months",
     },
     theme: "seo",
-    icon: "search",
+    href: "/services/seo",
   },
   {
     index: 4,
@@ -152,7 +144,7 @@ export const services: Service[] = [
       note: "Fintech website, first quarter",
     },
     theme: "web",
-    icon: "browser",
+    href: "/services/web-design-development",
   },
   {
     index: 5,
@@ -176,7 +168,7 @@ export const services: Service[] = [
       note: "B2B SaaS lifecycle program",
     },
     theme: "automation",
-    icon: "flow",
+    href: "/services/marketing-automation",
   },
   {
     index: 6,
@@ -200,6 +192,11 @@ export const services: Service[] = [
       note: "In 90 days · example client",
     },
     theme: "ai",
-    icon: "orb",
+    href: "/services/ai-marketing",
   },
 ];
+
+/** The service's own page, or the services section until it has one. */
+export function serviceHref(service: Service) {
+  return service.href ?? "/#services";
+}

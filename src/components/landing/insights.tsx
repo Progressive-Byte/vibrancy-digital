@@ -15,7 +15,9 @@ export function Insights() {
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="vd-h2 ins-title">
-                Growth playbooks, <span className="vd-grad">straight from the work.</span>
+                Growth playbooks,
+                <br />
+                <span className="vd-grad">straight from the work.</span>
               </h2>
             </Reveal>
           </div>
@@ -35,33 +37,14 @@ export function Insights() {
               className="ins-cell"
             >
               <a className="ins-card" href="#contact">
-                <div className={`ins-cover ins-cover-${article.tone}`}>
-                  <div className="ins-cover-art" aria-hidden="true">
-                    {article.tone === "ai" && (
-                      <>
-                        <span className="ins-bubble ins-bubble-a">AI</span>
-                        <span className="ins-bubble ins-bubble-b" />
-                        <span className="ins-spark" />
-                      </>
-                    )}
-                    {article.tone === "paid" && (
-                      <>
-                        <span className="ins-bar ins-bar-a" />
-                        <span className="ins-bar ins-bar-b" />
-                        <span className="ins-bar ins-bar-c" />
-                        <span className="ins-trend" />
-                      </>
-                    )}
-                    {article.tone === "app" && (
-                      <>
-                        <span className="ins-phone">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                        <span className="ins-ring-art" />
-                      </>
-                    )}
+                <div className="ins-cover">
+                  <div className="ins-cover-art">
+                    <Image
+                      src={article.cover}
+                      alt=""
+                      fill
+                      sizes="(max-width: 760px) 90vw, (max-width: 1000px) 45vw, 400px"
+                    />
                   </div>
                   <span className="ins-category">{article.category}</span>
                   <span className="ins-hover-arrow">

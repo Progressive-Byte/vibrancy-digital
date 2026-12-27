@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1107" height="180" viewBox="0 0 1107 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Curve">
+<path id="Vector" d="M1.5 172C161.5 171 261.5 168 361.5 160C461.5 152 561.5 138 681.5 112C801.5 86 901.5 46 1105.5 18V180H1.5V172Z" fill="url(#paint0_linear_0_6)"/>
+<path id="Vector_2" d="M1.5 172C161.5 171 261.5 168 361.5 160C461.5 152 561.5 138 681.5 112C801.5 86 901.5 46 1105.5 18" stroke-width="3" stroke-linecap="round" stroke="url(#paint1_linear_0_6)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_6" x1="1.5" y1="-7.45058e-07" x2="1.5" y2="180" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2F5BFF" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#2F5BFF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_6" x1="1.5" y1="-2.90561e-05" x2="1105.5" y2="-2.90561e-05" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9DB3FF"/>
+<stop offset="0.55" stop-color="#2F5BFF"/>
+<stop offset="1" stop-color="#19A7F0"/>
+</linearGradient>
+</defs>
+</svg>

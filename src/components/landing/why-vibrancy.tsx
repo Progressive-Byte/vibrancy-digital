@@ -13,7 +13,9 @@ export function WhyVibrancy() {
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="vd-h2 dif-title">
-              Not another <span className="vd-grad">agency.</span>
+              Not another
+              <br />
+              <span className="vd-grad">agency.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.14}>
@@ -41,7 +43,7 @@ export function WhyVibrancy() {
                 </span>
                 <span className="dif-ours">
                   <i className="dif-tick" aria-hidden="true">
-                    <CheckIcon width={11} height={11} />
+                    <CheckIcon width={16} height={16} />
                   </i>
                   {row.vibrancy}
                 </span>
