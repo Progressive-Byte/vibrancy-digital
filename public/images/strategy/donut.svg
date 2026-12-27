@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="donut">
+<path id="Vector" d="M95 55C95 77.0914 77.0914 95 55 95C32.9086 95 15 77.0914 15 55C15 32.9086 32.9086 15 55 15C77.0914 15 95 32.9086 95 55Z" stroke-width="18" stroke="#E4E8F1"/>
+<path id="Vector_2" d="M55 15C65.6087 15 75.7828 19.2143 83.2843 26.7157C90.7857 34.2172 95 44.3913 95 55" stroke-width="18" stroke="#C6CCDA"/>
+<path id="Vector_3" d="M95 55C95 65.6087 90.7857 75.7828 83.2843 83.2843C75.7828 90.7857 65.6087 95 55 95" stroke-width="18" stroke="#D5DAE5"/>
+<path id="Vector_4" d="M55 95C44.3913 95 34.2172 90.7857 26.7157 83.2843C19.2143 75.7828 15 65.6087 15 55" stroke-width="18" stroke="#B4BACB"/>
+</g>
+</svg>

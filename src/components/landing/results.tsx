@@ -14,7 +14,11 @@ export function Results() {
               <p className="vd-eyebrow">(05) RESULTS</p>
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="vd-h2 res-title">Growth you can actually measure.</h2>
+              <h2 className="vd-h2 res-title">
+                Growth you can
+                <br />
+                <span className="vd-grad">actually measure.</span>
+              </h2>
             </Reveal>
           </div>
           <Reveal delay={0.15}>

@@ -6,7 +6,7 @@ import type { MouseEvent } from "react";
 import { useRef } from "react";
 import { aiSpotlight } from "@/lib/content";
 import { AnimatedCounter } from "./animated-counter";
-import { ArrowUpRight, CheckIcon } from "./icons";
+import { ArrowRight, CheckIcon } from "./icons";
 import { Reveal, fadeUpItem, staggerContainer } from "./reveal";
 import "./ai-spotlight.css";
 
@@ -54,7 +54,16 @@ export function AiSpotlight() {
           >
             <div className="ai-amb ai-amb-a" aria-hidden="true" />
             <div className="ai-amb ai-amb-b" aria-hidden="true" />
+            <div className="ai-amb ai-amb-c" aria-hidden="true" />
             <div className="ai-flutes" aria-hidden="true" />
+            <div className="ai-bubble" aria-hidden="true">
+              <Image
+                src="/images/objects/bubble.webp"
+                alt=""
+                width={200}
+                height={200}
+              />
+            </div>
 
             <div className="ai-copy">
               <motion.p
@@ -75,6 +84,7 @@ export function AiSpotlight() {
               >
                 {aiSpotlight.titleLead}
                 <br />
+                {aiSpotlight.titleRest}{" "}
                 <span className="vd-grad">{aiSpotlight.titleGrad}</span>
               </motion.h2>
               <motion.p
@@ -113,7 +123,7 @@ export function AiSpotlight() {
                 <a className="ai-cta" href="#contact">
                   Check your AI visibility — free
                   <span className="ai-cta-arrow">
-                    <ArrowUpRight width={20} height={20} />
+                    <ArrowRight width={18} height={18} />
                   </span>
                 </a>
               </motion.div>
@@ -148,10 +158,6 @@ export function AiSpotlight() {
                 <div className="ai-chat-head">
                   <span className="ai-orb" />
                   <b>AI Overview</b>
-                  <span className="ai-live">
-                    <i />
-                    live
-                  </span>
                 </div>
                 <p>
                   For B2B SaaS,{" "}
@@ -173,11 +179,6 @@ export function AiSpotlight() {
                   ))}
                 </motion.div>
               </motion.div>
-
-              <div className="ai-bubble">
-                <span className="ai-bubble-shine" />
-                <span className="ai-bubble-ring" />
-              </div>
 
               <motion.div
                 className="ai-metric"

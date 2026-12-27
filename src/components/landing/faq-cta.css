@@ -19,27 +19,10 @@
   position: relative;
   overflow: hidden;
   margin-top: clamp(30px, 4vw, 52px);
-  padding: 29px;
-  border-radius: 26px;
-  background: linear-gradient(160deg, var(--surface), var(--surface-2));
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: 0 24px 50px -40px rgba(20, 40, 120, 0.4);
-}
-
-.faq-help::after {
-  content: "";
-  position: absolute;
-  right: -70px;
-  top: -80px;
-  width: 230px;
-  height: 230px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(47, 91, 255, 0.18),
-    rgba(47, 91, 255, 0) 70%
-  );
-  pointer-events: none;
 }
 
 .faq-avatars {
@@ -49,12 +32,12 @@
 }
 
 .faq-avatars img {
-  width: 44px;
-  height: 44px;
+  width: 49px;
+  height: 49px;
   border-radius: 50%;
   object-fit: cover;
   background: #dce3f0;
-  border: 3px solid var(--surface);
+  border: 2.5px solid #0f0e16;
   margin-left: -10px;
 }
 
@@ -75,7 +58,7 @@
 .faq-help p {
   margin: 10px 0 0;
   max-width: 330px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.56;
   color: var(--ink-2);
   position: relative;
@@ -106,8 +89,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--blue-text);
+  background: #ffffff;
+  color: #2f5bff;
   transition: transform 0.3s var(--ease);
 }
 
@@ -138,7 +121,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 27px 0;
+  padding: 32px 0;
   text-align: left;
   font-size: clamp(16px, 1.55vw, 20px);
   font-weight: 500;
@@ -158,18 +141,12 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+  background: var(--tile);
+  transition: background 0.3s;
 }
 
 .faq-item.is-open .faq-icon {
-  background: var(--surface-2);
-  border-color: transparent;
-}
-
-.faq-q:hover .faq-icon {
-  border-color: rgba(47, 91, 255, 0.4);
+  background: var(--blue);
 }
 
 .faq-icon::before,
@@ -203,8 +180,8 @@
   margin: 0;
   padding: 0 64px 28px 0;
   max-width: 620px;
-  font-size: 15px;
-  line-height: 1.66;
+  font-size: 16px;
+  line-height: 1.62;
   color: var(--ink-2);
 }
 
@@ -241,15 +218,14 @@
 .cta-panel {
   position: relative;
   overflow: hidden;
-  min-height: 660px;
-  border-radius: 40px;
-  padding: clamp(52px, 7vw, 96px) clamp(20px, 4vw, 48px);
+  min-height: 711px;
+  border-radius: 32px;
+  padding: clamp(52px, 6.25vw, 90px) clamp(20px, 4vw, 48px) 150px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: 0 44px 100px -72px rgba(20, 40, 140, 0.5);
 }
 
 :root[data-vd="dark"] .cta-panel {
@@ -265,19 +241,10 @@
       transparent 1px
     ),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 8.333% 100%, 100% 120px;
+  background-size: 120px 120px;
   opacity: 0.7;
-  mask-image: radial-gradient(
-    ellipse at 50% 38%,
-    #000 0%,
-    transparent 76%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse at 50% 38%,
-    #000 0%,
-    transparent 76%
-  );
   pointer-events: none;
+  background-position: 60px 0;
 }
 
 .cta-rays {
@@ -285,81 +252,34 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.cta-rays-spin {
-  position: absolute;
-  left: 50%;
-  bottom: -26%;
-  width: 165%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: repeating-conic-gradient(
-    from 196deg at 50% 100%,
-    rgba(47, 91, 255, 0.26) 0deg 0.55deg,
-    rgba(47, 91, 255, 0) 0.55deg 2.1deg
-  );
-  mask-image: radial-gradient(
-    ellipse 52% 62% at 50% 100%,
-    #000 0%,
-    transparent 74%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 52% 62% at 50% 100%,
-    #000 0%,
-    transparent 74%
-  );
-  opacity: 0.55;
-  animation: cta-rays-breathe 9s ease-in-out infinite alternate;
-}
-
-@keyframes cta-rays-breathe {
-  from {
-    opacity: 0.38;
-    transform: translateX(-50%) scale(1);
-  }
-  to {
-    opacity: 0.62;
-    transform: translateX(-50%) scale(1.04);
-  }
 }
 
 .cta-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 28%,
-    rgba(47, 91, 255, 0.08) 72%,
-    rgba(47, 91, 255, 0.16) 100%
-  );
+  background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, transparent) 55%, transparent 80%);
   pointer-events: none;
 }
 
 .cta-prism {
   position: absolute;
   left: 50%;
-  bottom: -8px;
-  width: 120px;
-  height: 104px;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 18px 32px rgba(47, 91, 255, 0.45));
+  bottom: -95px;
+  width: 184px;
+  height: 158px;
+  transform: translateX(-50%) rotate(180deg);
   animation: cta-prism-float 6s ease-in-out infinite;
   pointer-events: none;
+  max-width: none;
 }
 
 @keyframes cta-prism-float {
   0%,
   100% {
     translate: 0 0;
-    rotate: 0deg;
   }
   50% {
-    translate: 0 -10px;
-    rotate: 2deg;
+    translate: 0 -8px;
   }
 }
 
@@ -375,12 +295,13 @@
 }
 
 .cta-title {
-  font-size: clamp(34px, 4.3vw, 54px);
-  line-height: 1.04;
+  font-size: clamp(38px, 4.5vw, 65px);
+  line-height: 1;
 }
 
 .cta-body {
   max-width: 560px;
+  font-size: clamp(16px, 1.25vw, 18px);
 }
 
 .cta-form-wrap {
@@ -391,7 +312,7 @@
 }
 
 .cta-form {
-  width: min(569px, 100%);
+  width: min(606px, 100%);
 }
 
 .cta-form-inner {
@@ -401,9 +322,8 @@
   height: 76px;
   padding: 8px 9px 8px 27px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 18px 40px -24px var(--shade);
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
@@ -437,7 +357,7 @@
   outline: none;
   background: transparent;
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--ink);
 }
 
@@ -455,7 +375,7 @@
   border-radius: 999px;
   background: var(--blue);
   color: #ffffff;
-  font-size: 15.5px;
+  font-size: 17px;
   font-weight: 500;
   white-space: nowrap;
   box-shadow: 0 14px 30px -10px rgba(47, 91, 255, 0.55);
@@ -479,46 +399,13 @@
 }
 
 .cta-submit:hover .cta-submit-arrow {
-  transform: translate(2px, -2px);
+  transform: translateX(3px);
 }
 
-.cta-done {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 76px;
-  padding: 14px 22px;
-  border-radius: 24px;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 18px 40px -26px var(--shade);
-}
-
-.cta-done-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(47, 91, 255, 0.13);
-  color: var(--blue-text);
-}
-
-.cta-done b {
-  display: block;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.cta-done span:not(.cta-done-icon) {
-  display: block;
-  margin-top: 3px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--ink-3);
+.cta-error {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--danger);
 }
 
 .cta-strategist {
@@ -526,22 +413,23 @@
   align-items: center;
   gap: 14px;
   margin-top: 8px;
-  font-size: 12px;
-  color: var(--ink-3);
+  font-size: 14px;
+  color: var(--ink-2);
   text-align: left;
 }
 
 .cta-avatars {
+  flex: none;
   display: flex;
 }
 
 .cta-avatars img {
-  width: 36px;
-  height: 36px;
+  width: 41px;
+  height: 41px;
   border-radius: 50%;
   object-fit: cover;
   background: #dce3f0;
-  border: 2px solid var(--surface);
+  border: 2.5px solid #0b0822;
   margin-left: -10px;
 }
 
@@ -551,7 +439,7 @@
 
 .cta-fine {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 
@@ -573,19 +461,70 @@
     height: 46px;
     padding-inline: 12px;
   }
+  /* A long label pushes the arrow to a second, hidden row. */
   .cta-submit {
     width: 100%;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    overflow: hidden;
     justify-content: space-between;
+    gap: 8px;
+    padding-inline: 8px;
+    font-size: 16px;
   }
-  .cta-done {
-    text-align: left;
+  .cta-submit span {
+    flex: none;
+  }
+  .cta-submit span:first-child {
+    margin-inline: auto;
+    line-height: 58px;
   }
   .cta-strategist {
     align-items: flex-start;
     text-align: left;
   }
   .cta-prism {
-    width: 92px;
-    height: 80px;
+    width: 120px;
+    height: 103px;
+    bottom: -62px;
+  }
+}
+
+.faq-item.is-open .faq-icon::before {
+  background: #ffffff;
+}
+
+.cta-panel {
+  isolation: isolate;
+}
+
+.cta-rays img {
+  position: absolute;
+  left: 50%;
+  bottom: -80px;
+  width: 2723px;
+  height: 1152px;
+  max-width: none;
+  transform: translateX(-50%);
+  animation: cta-rays-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes cta-rays-breathe {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Small phones: the longest button label still fits on one line. */
+@media (max-width: 374px) {
+  .cta-submit {
+    font-size: 14px;
+  }
+  .cta-submit-arrow {
+    width: 36px;
+    height: 36px;
   }
 }

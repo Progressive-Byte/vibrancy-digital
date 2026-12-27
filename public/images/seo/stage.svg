@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="660" height="500" viewBox="0 0 660 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Stage" clip-path="url(#clip0_0_5)">
+<rect width="660" height="500" fill="url(#paint0_linear_0_5)"/>
+<g id="Ellipse" opacity="0.35" filter="url(#filter0_f_0_5)">
+<circle cx="470" cy="90" r="210" fill="#6E9CFF"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_5" x="100" y="-280" width="740" height="740" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_0_5"/>
+</filter>
+<linearGradient id="paint0_linear_0_5" x1="189.521" y1="-45.3401" x2="308.618" y2="452.484" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DBE6FF"/>
+<stop offset="1" stop-color="#F2F7FF"/>
+</linearGradient>
+<clipPath id="clip0_0_5">
+<rect width="660" height="500" fill="white"/>
+</clipPath>
+</defs>
+</svg>

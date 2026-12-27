@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Reveal } from "./reveal";
 import { clientLogos, positioning, stats } from "@/lib/content";
 import { AnimatedCounter } from "./animated-counter";
@@ -18,7 +19,15 @@ export function LogoStrip() {
         <div className="ls-logos">
           {clientLogos.map((logo, index) => (
             <Reveal key={logo.name} delay={index * 0.045} y={12}>
-              <span className={`ls-logo ${logo.className}`}>{logo.name}</span>
+              <span className="ls-logo">
+                <Image
+                  src={logo.src}
+                  alt={logo.name}
+                  width={logo.width}
+                  height={logo.height}
+                  unoptimized={logo.src.endsWith(".svg")}
+                />
+              </span>
             </Reveal>
           ))}
         </div>

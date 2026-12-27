@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { faqs } from "@/lib/content";
 import { ArrowUpRight } from "./icons";
@@ -10,12 +11,24 @@ import "./faq-cta.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const HELP_FACES = [
-  "/images/people/screen-shot.png",
+  "/images/people/about-03.webp",
   "/images/people/amy.png",
-  "/images/people/roderick.png",
+  "/images/people/about-02.webp",
 ];
 
-export function Faq() {
+export function Faq({
+  label = "(12) FAQ",
+  items = faqs,
+  helpTitle = "Still deciding?",
+  helpText = "Talk to a strategist for 20 minutes. No pitch deck, just an honest look at your growth.",
+  helpHref = "/contact",
+}: {
+  label?: string;
+  items?: { question: string; answer: string }[];
+  helpTitle?: string;
+  helpText?: string;
+  helpHref?: string;
+}) {
   const [open, setOpen] = useState<number | null>(0);
   const reduce = useReducedMotion();
 
@@ -24,10 +37,14 @@ export function Faq() {
       <div className="vd-container faq-inner">
         <div className="faq-left">
           <Reveal>
-            <p className="vd-eyebrow">(12) FAQ</p>
+            <p className="vd-eyebrow">{label}</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="vd-h2 faq-title">Questions, answered.</h2>
+            <h2 className="vd-h2 faq-title">
+              Questions,
+              <br />
+              <span className="vd-grad">answered.</span>
+            </h2>
           </Reveal>
 
           <Reveal delay={0.14} y={30}>
@@ -38,28 +55,25 @@ export function Faq() {
                     key={src}
                     src={src}
                     alt=""
-                    width={44}
-                    height={44}
+                    width={49}
+                    height={49}
                   />
                 ))}
               </div>
-              <h3>Still deciding?</h3>
-              <p>
-                Talk to a strategist for 20 minutes. No pitch deck, just an
-                honest look at your growth.
-              </p>
-              <a className="faq-cta" href="#contact">
+              <h3>{helpTitle}</h3>
+              <p>{helpText}</p>
+              <Link className="faq-cta" href={helpHref}>
                 Book a 20-min call
                 <span>
                   <ArrowUpRight width={13} height={13} />
                 </span>
-              </a>
+              </Link>
             </div>
           </Reveal>
         </div>
 
         <Reveal delay={0.12} y={28} className="faq-list">
-          {faqs.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = open === index;
             return (
               <div

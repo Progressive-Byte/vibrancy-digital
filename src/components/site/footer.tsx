@@ -1,10 +1,10 @@
-import {
-  footerCompany,
-  footerServices,
-} from "@/lib/content";
-import { ArrowUpRight, BrandMark } from "./icons";
-import { Reveal } from "./reveal";
-import "./later-sections.css";
+import Link from "next/link";
+import { ArrowUpRight, BrandMark } from "@/components/landing/icons";
+import { Reveal } from "@/components/landing/reveal";
+import { footerCompany } from "@/lib/content";
+import { serviceHref, services } from "@/lib/services";
+import { siteConfig } from "@/lib/site";
+import "./footer.css";
 
 const socials = [
   { label: "in", name: "LinkedIn" },
@@ -46,9 +46,9 @@ export function Footer() {
           <Reveal className="ft-col" delay={0.06}>
             <p className="ft-col-title">SERVICES</p>
             <ul>
-              {footerServices.map((service) => (
-                <li key={service}>
-                  <a href="#services">{service}</a>
+              {services.map((service) => (
+                <li key={service.name}>
+                  <Link href={serviceHref(service)}>{service.name}</Link>
                 </li>
               ))}
             </ul>
@@ -59,7 +59,7 @@ export function Footer() {
             <ul>
               {footerCompany.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href}>{item.label}</a>
+                  <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
             </ul>
@@ -69,27 +69,29 @@ export function Footer() {
             <p className="ft-col-title">GET IN TOUCH</p>
             <ul>
               <li>
-                <a href="mailto:hello@vibrancydigital.com">
-                  hello@vibrancydigital.com
+                <a href={`mailto:${siteConfig.email}`}>
+                  {siteConfig.email}
                 </a>
               </li>
               <li>+880 1XXX-XXXXXX</li>
               <li>Dhaka, Bangladesh</li>
             </ul>
-            <a className="ft-call" href="#contact">
+            <Link className="ft-call" href="/contact">
               Book a strategy call
               <span>
                 <ArrowUpRight width={13} height={13} />
               </span>
-            </a>
+            </Link>
           </Reveal>
         </div>
+      </div>
 
-        <div className="ft-mark-wrap" aria-hidden="true">
-          <span className="ft-glow" />
-          <span className="ft-giant">Vibrancy Digital</span>
-        </div>
+      <div className="ft-mark-wrap" aria-hidden="true">
+        <span className="ft-glow" />
+        <span className="ft-giant">VIBRANCY</span>
+      </div>
 
+      <div className="vd-container">
         <div className="ft-bottom">
           <p>© 2026 Vibrancy Digital. All rights reserved.</p>
           <div className="ft-legal">

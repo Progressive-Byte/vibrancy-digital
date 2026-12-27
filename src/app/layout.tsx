@@ -1,20 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
+import { Footer } from "@/components/site/footer";
+import { SiteHeader } from "@/components/site/header";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
+  axes: ["opsz"],
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('vd-theme');if(t==='dark'||t==='light')d.setAttribute('data-vd',t)}catch(e){}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('vh-hold');setTimeout(function(){if(!window.__vdOK)d.classList.remove('vh-hold')},2500)})();`;
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('vd-theme');if(t==='dark'||t==='light')d.setAttribute('data-vd',t)}catch(e){}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||location.pathname!=='/'||location.hash.length>1)return;d.classList.add('vh-hold');setTimeout(function(){if(!window.__vdOK)d.classList.remove('vh-hold')},2500)})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -63,14 +61,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${geistMono.variable} antialiased`}
+      className={`${dmSans.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <SiteHeader />
         {children}
+        <Footer />
         <JsonLd />
       </body>
     </html>

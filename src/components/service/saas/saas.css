@@ -1,0 +1,995 @@
+/* ---------- Hero visual ----------
+   Drawn on a 540 × 600 canvas; --u is one design pixel.
+   The card is glass over the blue panel, so it stays light in both themes. */
+.sa-hero {
+  aspect-ratio: 540 / 600;
+  container-type: inline-size;
+}
+
+.sa-hero > div {
+  --u: calc(100cqi / 540);
+  position: relative;
+  height: 100%;
+}
+
+.sp-visual .sa-hero + figcaption {
+  padding-right: 0;
+}
+
+.sa-hero-panel {
+  border-radius: calc(32 * var(--u));
+}
+
+.sa-payback {
+  position: absolute;
+  left: calc(44 * var(--u));
+  top: calc(140 * var(--u));
+  width: calc(452 * var(--u));
+  height: calc(340 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: calc(26 * var(--u));
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 255, 255, 0.74) 71%
+  );
+  backdrop-filter: blur(15px);
+  box-shadow: 0 2px 8px rgba(10, 18, 48, 0.05),
+    0 30px 60px rgba(10, 18, 48, 0.14);
+  color: #0a1230;
+}
+
+.sa-payback p {
+  position: absolute;
+  left: calc(27 * var(--u));
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sa-payback .sa-payback-label {
+  top: calc(25 * var(--u));
+  font-size: max(10px, calc(12 * var(--u)));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6280;
+}
+
+.sa-payback .sa-payback-day {
+  top: calc(45 * var(--u));
+  font-size: max(11px, calc(13.5 * var(--u)));
+  line-height: calc(44 * var(--u));
+  color: #5a6280;
+}
+
+.sa-payback-day b {
+  margin-right: calc(6 * var(--u));
+  font-size: calc(34 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #0a1230;
+}
+
+.sa-curve {
+  position: absolute;
+  left: calc(25 * var(--u));
+  top: calc(117 * var(--u));
+  width: calc(399.5 * var(--u));
+  height: calc(170 * var(--u));
+}
+
+.sa-payback .sp-dark-tag {
+  position: absolute;
+  left: calc(234 * var(--u));
+  bottom: calc(132 * var(--u));
+  translate: -50% 0;
+  box-shadow: 0 4px 12px rgba(10, 18, 48, 0.2);
+}
+
+.sa-axis {
+  position: absolute;
+  font-size: max(10px, calc(12 * var(--u)));
+  line-height: 1.3;
+  color: #636b88;
+}
+
+.sa-axis.is-cost {
+  left: calc(27 * var(--u));
+  top: calc(295 * var(--u));
+}
+
+.sa-axis.is-zero {
+  right: calc(28 * var(--u));
+  top: calc(233 * var(--u));
+}
+
+.sa-axis.is-end {
+  right: calc(28 * var(--u));
+  top: calc(295 * var(--u));
+}
+
+.sa-coin {
+  position: absolute;
+  left: calc(380 * var(--u));
+  top: calc(83 * var(--u));
+  width: calc(140 * var(--u));
+  height: calc(140 * var(--u));
+  rotate: 12deg;
+  animation: sa-float 6s ease-in-out infinite;
+}
+
+.sa-coin.is-shadow {
+  left: calc(374 * var(--u));
+  top: calc(100 * var(--u));
+  filter: brightness(0.12) blur(calc(16 * var(--u)));
+  opacity: 0.6;
+  animation: none;
+}
+
+@keyframes sa-float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+/* ---------- The problem ---------- */
+.sa-bars {
+  position: absolute;
+  left: 28px;
+  top: 38px;
+  width: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ink-2);
+}
+
+.sa-bars::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 20px;
+  height: 1px;
+  background: var(--glyph);
+}
+
+.sa-bars div {
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.sa-bars i {
+  width: 48px;
+  height: 100px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  background: var(--mark);
+}
+
+.sa-bars div:last-child {
+  color: var(--blue-text);
+}
+
+.sa-bars div:last-child i {
+  height: 34px;
+  background: linear-gradient(0deg, #2f5bff, #19a7f0);
+}
+
+.sa-report {
+  position: absolute;
+  left: 22px;
+  top: 28px;
+  width: 172px;
+  height: 110px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(10, 18, 48, 0.06);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-2);
+}
+
+.sa-report p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sa-report p + p {
+  margin-top: 8px;
+}
+
+.sa-report .sp-label + p {
+  margin-top: 6px;
+}
+
+.sa-report b {
+  font-weight: 500;
+  color: var(--good);
+}
+
+.sa-report b.is-bad {
+  color: var(--bad);
+}
+
+/* ---------- The funnel ---------- */
+.sa-funnel {
+  padding: 38px 48px 48px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(10, 18, 48, 0.04), 0 20px 48px rgba(10, 18, 48, 0.07);
+}
+
+:root[data-vd="dark"] .sa-funnel {
+  box-shadow: none;
+}
+
+.sa-funnel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sa-funnel-top span {
+  flex: none;
+  padding: 6px 12px 7px;
+  border-radius: 99px;
+  background: var(--chip);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ink-2);
+}
+
+.sa-funnel-chart {
+  position: relative;
+  height: 374px;
+  margin-top: 21px;
+}
+
+.sa-funnel-chart ol {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sa-funnel-chart li {
+  position: relative;
+  padding: 4px 8px 0 16px;
+}
+
+.sa-funnel-chart li:first-child {
+  padding-left: 0;
+}
+
+.sa-funnel-chart li + li {
+  background: url("/images/saas/divider.svg") -1px 0 / 2px 100% no-repeat;
+}
+
+.sa-funnel-chart li b,
+.sa-funnel-chart li span {
+  display: block;
+  font-weight: 500;
+}
+
+.sa-funnel-chart li b {
+  font-size: 46px;
+  line-height: 58px;
+  letter-spacing: -0.03em;
+}
+
+.sa-funnel-chart li span {
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.sa-funnel-chart li.is-leak {
+  color: var(--bad);
+}
+
+.sa-funnel-shape {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 250px;
+}
+
+.sa-funnel-leak {
+  position: absolute;
+  left: 50%;
+  top: 118px;
+  translate: -50% 0;
+  margin: 0;
+  padding: 6px 12px 7px;
+  border-radius: 99px;
+  background: var(--bad-bg);
+  color: var(--bad);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.sa-funnel-leak img {
+  position: absolute;
+  left: 50%;
+  top: 33px;
+  margin-left: -5px;
+}
+
+.sa-funnel-first {
+  margin-top: 34px;
+  padding: 16px 22px 17px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  border-radius: 16px;
+  background: var(--soft);
+}
+
+.sa-funnel-first p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.sa-funnel-first .sp-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--blue-text);
+}
+
+/* ---------- What we do ---------- */
+.sa-services {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sa-service {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.sa-service-cover {
+  position: relative;
+  aspect-ratio: 384 / 212;
+  overflow: hidden;
+}
+
+.sa-service-cover img {
+  object-fit: cover;
+  transition: scale 0.6s var(--ease);
+}
+
+.sa-service:hover .sa-service-cover img {
+  scale: 1.04;
+}
+
+:root[data-vd="dark"] .sa-service-cover img {
+  filter: brightness(0.86);
+}
+
+.sa-service-text {
+  padding: 24px 26px 27px;
+}
+
+.sa-service-text p {
+  margin: 0;
+}
+
+.sa-service-text .sa-stage {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-text);
+}
+
+.sa-stage::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.sa-service-text .sa-stage.is-convert {
+  color: #6a5cff;
+}
+
+:root[data-vd="dark"] .sa-service-text .sa-stage.is-convert {
+  color: #a79eff;
+}
+
+.sa-service-text h3 {
+  margin: 8px 0 7px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.sa-service-text > p:not([class]) {
+  min-height: 44px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.sa-service-text .sa-moves {
+  width: fit-content;
+  margin-top: 18px;
+  padding: 5px 11px 6px 10px;
+  border-radius: 99px;
+  background: var(--chip);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
+}
+
+.sa-moves b {
+  margin-left: 3px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- Store listing ----------
+   Drawn on a 1200 × 720 canvas; --w is how much of it shows. */
+.sa-compare {
+  --w: 1200;
+  --at: 0.336;
+  aspect-ratio: var(--w) / 720;
+  container-type: inline-size;
+}
+
+.sa-store {
+  --u: calc(100cqi / var(--w));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.sa-store-icon {
+  position: absolute;
+  left: calc(60 * var(--u));
+  top: calc(52 * var(--u));
+  width: calc(80 * var(--u));
+  height: calc(80 * var(--u));
+  border-radius: calc(20 * var(--u));
+  box-shadow: 0 4px 12px -2px rgba(10, 18, 48, 0.12);
+}
+
+.sa-store-name {
+  position: absolute;
+  left: calc(160 * var(--u));
+  top: calc(56 * var(--u));
+  white-space: nowrap;
+}
+
+.sa-store-name b,
+.sa-store-name span {
+  display: block;
+}
+
+.sa-store-name b {
+  font-size: calc(24 * var(--u));
+  font-weight: 600;
+  line-height: calc(31 * var(--u));
+}
+
+.sa-store-name span {
+  font-size: calc(15 * var(--u));
+  line-height: calc(22 * var(--u));
+  color: var(--ink-2);
+}
+
+.sa-store-name i {
+  width: calc(82 * var(--u));
+  height: calc(32 * var(--u));
+  margin-top: calc(15 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: calc(16 * var(--u));
+  background: #0a84ff;
+  color: #ffffff;
+  font-size: calc(13 * var(--u));
+  font-style: normal;
+  font-weight: 600;
+}
+
+.sa-shot {
+  position: absolute;
+  left: calc(60 * var(--u));
+  top: calc(170 * var(--u));
+  width: calc(330 * var(--u));
+  height: calc(500 * var(--u));
+  overflow: hidden;
+  border-radius: calc(18 * var(--u));
+  box-shadow: 0 10px 24px -6px rgba(10, 18, 48, 0.14);
+}
+
+.sa-shot + .sa-shot {
+  left: calc(435 * var(--u));
+}
+
+.sa-shot + .sa-shot + .sa-shot {
+  left: calc(810 * var(--u));
+}
+
+.sa-shot p {
+  margin: calc(34 * var(--u)) 0 0 calc(28 * var(--u));
+  font-size: calc(30 * var(--u));
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.sa-shot img {
+  position: absolute;
+  left: calc(34 * var(--u));
+  top: calc(170 * var(--u));
+  width: calc(262 * var(--u));
+  height: calc(350 * var(--u));
+  border-radius: calc(22 * var(--u));
+  box-shadow: 0 20px 40px -6px rgba(10, 15, 58, 0.3);
+}
+
+.sa-shot.is-raw {
+  box-shadow: 0 2px 10px rgba(10, 18, 48, 0.06);
+}
+
+.sa-shot.is-raw img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sa-changes {
+  margin: clamp(32px, 3.9vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 340px));
+  gap: 24px 48px;
+}
+
+.sa-changes h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.sa-changes h3 img {
+  flex: none;
+}
+
+.sa-changes p {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.sa-store-note span {
+  display: none;
+}
+
+.sa-store-note {
+  margin: clamp(28px, 3.9vw, 56px) 0 0;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--ink-3);
+}
+
+/* ---------- Proof ---------- */
+.sa-case-stage {
+  background: #00ea8c;
+}
+
+.sa-case-stage > img {
+  object-fit: cover;
+  object-position: 23% 50%;
+}
+
+/* ---------- How we start ---------- */
+#how-we-start {
+  scroll-margin-top: 10px;
+}
+
+.sa-phases {
+  padding: 40px 48px 44px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(10, 18, 48, 0.04), 0 20px 48px rgba(10, 18, 48, 0.07);
+}
+
+:root[data-vd="dark"] .sa-phases {
+  box-shadow: none;
+}
+
+.sa-phases ol {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sa-spend {
+  position: relative;
+  height: 201px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sa-spend i {
+  width: 124px;
+  height: calc(var(--h) * 1px);
+  border-radius: 10px 10px 0 0;
+  background: #dce5ff;
+}
+
+.sa-phases li:nth-child(2) .sa-spend i {
+  background: #c7d5ff;
+}
+
+:root[data-vd="dark"] .sa-spend i {
+  background: #26335e;
+}
+
+:root[data-vd="dark"] .sa-phases li:nth-child(2) .sa-spend i {
+  background: #30417a;
+}
+
+.sa-phases li .sa-spend i.is-high {
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, #1e3bff, #3f74ff 55%, #8cd3ff);
+  box-shadow: 0 14px 30px -8px rgba(46, 92, 255, 0.25);
+}
+
+.sa-spend-tag {
+  padding: 5px 10px 6px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--blue-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.sa-spend-tag.is-bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.sa-spend-tag.is-good {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.sa-drops {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.sa-drops img {
+  position: absolute;
+  max-width: none;
+  left: 134px;
+  bottom: 27px;
+  animation: sa-drip 3.2s ease-in-out infinite;
+}
+
+.sa-drops img:nth-child(2) {
+  left: 148px;
+  bottom: 15px;
+  opacity: 0.83;
+  animation-delay: -0.8s;
+}
+
+.sa-drops img:nth-child(3) {
+  left: 136px;
+  bottom: 3px;
+  opacity: 0.67;
+  animation-delay: -1.6s;
+}
+
+.sa-drops img:nth-child(4) {
+  left: 158px;
+  bottom: 37px;
+  opacity: 0.5;
+  animation-delay: -2.4s;
+}
+
+@keyframes sa-drip {
+  50% {
+    translate: 0 4px;
+  }
+}
+
+.sa-phase-text {
+  position: relative;
+  margin-top: 36px;
+  padding: 26px 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.sa-phase-text::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand-grad);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.sa-phase-text h3 {
+  margin: 4px 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.sa-phase-text p {
+  margin: 0;
+  max-width: 244px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.sa-phase-text p:first-child {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-text);
+}
+
+@media (max-width: 1000px) {
+  .sa-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sa-compare {
+    --w: 800;
+    --at: 0.518;
+  }
+  .sa-changes {
+    gap: 24px;
+  }
+  .sa-spend i {
+    width: 96px;
+  }
+  .sa-drops {
+    left: -28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sa-funnel {
+    padding: 24px 20px 20px;
+  }
+  .sa-funnel-chart {
+    height: 260px;
+  }
+  .sa-funnel-chart li {
+    padding: 2px 2px 0 8px;
+  }
+  .sa-funnel-chart li b {
+    font-size: clamp(22px, 6.6vw, 40px);
+    line-height: 1.25;
+  }
+  .sa-funnel-chart li span {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .sa-funnel-shape {
+    height: 130px;
+  }
+  .sa-funnel-leak {
+    top: 88px;
+  }
+  .sa-funnel-leak img {
+    height: 38px;
+  }
+  .sa-funnel-first {
+    margin-top: 24px;
+    padding: 14px 16px 15px;
+  }
+  .sa-funnel-first p:last-child {
+    font-size: 15px;
+  }
+  .sa-changes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .sa-compare {
+    --w: 450;
+    --at: 0.5;
+  }
+}
+
+@media (max-width: 640px) {
+  .sa-services {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .sa-service-text > p:not([class]) {
+    min-height: 0;
+  }
+}
+
+/* On phones the phases run down the panel, the bar on the left. */
+@media (max-width: 760px) {
+  .sa-phases {
+    padding: 24px 20px;
+  }
+  .sa-phases ol {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .sa-phases li {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: end;
+    gap: 20px;
+  }
+  .sa-spend {
+    height: auto;
+    gap: 9px;
+  }
+  .sa-spend i {
+    width: 72px;
+    height: calc(var(--h) * 0.75px);
+  }
+  .sa-drops {
+    left: -54px;
+  }
+  .sa-phase-text {
+    margin: 0;
+    padding: 0 0 2px;
+    border: 0;
+  }
+  .sa-phase-text::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-coin,
+  .sa-drops img {
+    animation: none;
+  }
+}
+
+/* On phones the funnel is four bars under each other. The list steps out of
+   the way so the leak label can sit under the stage it belongs to. */
+@media (max-width: 560px) {
+  .sp .sp-head.is-center:has(+ .sa-funnel) {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .sa-funnel-chart {
+    height: auto;
+    display: grid;
+    gap: 18px;
+  }
+  .sa-funnel-chart ol {
+    display: contents;
+  }
+  .sa-funnel-chart li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    padding: 0;
+  }
+  .sa-funnel-chart li + li {
+    background: none;
+  }
+  .sa-funnel-chart li:last-child {
+    order: 1;
+  }
+  .sa-funnel-chart li b {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .sa-funnel-chart li span {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .sa-funnel-chart li::after {
+    content: "";
+    flex: none;
+    width: var(--bar);
+    height: 14px;
+    margin-right: 1px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #2f5bff, #5f7dff);
+  }
+  .sa-funnel-chart li:not(:first-child)::after {
+    margin-right: calc(100% - var(--bar));
+  }
+  .sa-funnel-chart li.is-leak::after {
+    background: #e5484d;
+  }
+  .sa-funnel-shape,
+  .sa-funnel-leak img {
+    display: none;
+  }
+  .sa-funnel-leak {
+    position: static;
+    translate: none;
+    width: fit-content;
+    margin-top: -10px;
+  }
+  .sa-phases {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .sa-phases > .sp-label {
+    display: none;
+  }
+  .sa-changes {
+    margin-top: 24px;
+    gap: 10px;
+  }
+  .sa-changes li {
+    padding: 14px 16px 16px;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+  }
+  .sa-changes h3 img {
+    display: none;
+  }
+  .sa-store-note span {
+    display: inline;
+  }
+}

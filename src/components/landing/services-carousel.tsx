@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { useCallback, useRef, useState } from "react";
 import { services, type Service } from "@/lib/services";
 import { useMediaQuery } from "@/lib/use-media-query";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckIcon } from "./icons";
+import { ArrowRight, CheckIcon, ChevronLeft, ChevronRight } from "./icons";
 import { Reveal } from "./reveal";
-import { ServiceArt } from "./service-art";
 import "./services.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -37,17 +38,17 @@ function poseFor(offset: number, mobile: boolean): Pose {
   if (offset === 0)
     return { x: 0, y: 0, rotate: 0, opacity: 1, zIndex: 10, variant: "active" };
   if (offset === -1)
-    return { x: -418, y: 98, rotate: -6, opacity: 0.96, zIndex: 5, variant: "near" };
+    return { x: -416, y: 30, rotate: -7, opacity: 0.95, zIndex: 5, variant: "near" };
   if (offset === 1)
-    return { x: 418, y: 98, rotate: 5, opacity: 0.96, zIndex: 5, variant: "near" };
+    return { x: 416, y: 30, rotate: 7, opacity: 0.95, zIndex: 5, variant: "near" };
   if (offset === -2)
-    return { x: -690, y: 150, rotate: -11, opacity: 0.58, zIndex: 3, variant: "far" };
+    return { x: -600, y: 64, rotate: -15, opacity: 0.85, zIndex: 3, variant: "far" };
   if (offset === 2)
-    return { x: 690, y: 150, rotate: 10, opacity: 0.58, zIndex: 3, variant: "far" };
+    return { x: 600, y: 64, rotate: 15, opacity: 0.85, zIndex: 3, variant: "far" };
   return {
     x: offset < 0 ? -960 : 960,
-    y: 180,
-    rotate: offset < 0 ? -14 : 14,
+    y: 120,
+    rotate: offset < 0 ? -18 : 18,
     opacity: 0,
     zIndex: 1,
     variant: "hidden",
@@ -180,7 +181,14 @@ export function ServicesCarousel() {
                   <span className="svc-sheen" />
                 </div>
 
-                <ServiceArt icon={service.icon} theme={service.theme} />
+                <Image
+                  src={`/images/services/${service.theme}.webp`}
+                  alt=""
+                  width={260}
+                  height={260}
+                  className="svc-art"
+                  draggable={false}
+                />
 
                 {isActive ? (
                   <FocusContent service={service} />
@@ -200,7 +208,7 @@ export function ServicesCarousel() {
           whileHover={reduce ? undefined : { scale: 1.08 }}
           whileTap={reduce ? undefined : { scale: 0.92 }}
         >
-          <ArrowLeft width={18} height={18} />
+          <ChevronLeft width={42} height={42} />
         </motion.button>
         <motion.button
           type="button"
@@ -210,7 +218,7 @@ export function ServicesCarousel() {
           whileHover={reduce ? undefined : { scale: 1.08 }}
           whileTap={reduce ? undefined : { scale: 0.92 }}
         >
-          <ArrowRight width={18} height={18} />
+          <ChevronRight width={42} height={42} />
         </motion.button>
       </div>
 
@@ -282,12 +290,12 @@ function FocusContent({ service }: { service: Service }) {
             <em>{service.proof.note}</em>
           </span>
         </div>
-        <a className="svc-explore" href="#contact">
+        <Link className="svc-explore" href={service.href ?? "/contact"}>
           Explore this service
           <span className="svc-explore-arrow">
-            <ArrowUpRight width={14} height={14} />
+            <ArrowRight width={14} height={14} />
           </span>
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -301,7 +309,7 @@ function CompactContent({ service }: { service: Service }) {
       <h3 className="svc-compact-name">{service.name}</h3>
       <p className="svc-compact-outcome">{service.outcome}</p>
       <span className="svc-compact-arrow">
-        <ArrowUpRight width={15} height={15} />
+        <ArrowRight width={15} height={15} />
       </span>
     </div>
   );

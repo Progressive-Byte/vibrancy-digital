@@ -6,6 +6,9 @@ export const siteConfig = {
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://vibrancydigital.com"
   ).replace(/\/+$/, ""),
+  email: "hello@vibrancydigital.com",
+  /** Calendar link (Cal.com, Calendly…). Empty until one is set. */
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
   locale: "en_US",
   keywords: [
     "Vibrancy Digital",

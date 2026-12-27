@@ -1,12 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { navLinks } from "@/lib/content";
-import { ArrowUpRight, BrandMark } from "./icons";
+import { ArrowUpRight } from "./icons";
 import { Magnetic } from "./magnetic";
-import { ThemeToggle } from "./theme-toggle";
 import "./hero.css";
 
 const FACE_SRC = [
@@ -124,7 +121,6 @@ type TileEl = HTMLDivElement & { _T?: Tile };
 
 export function Hero() {
   const [revealed, setRevealed] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const wordmarkRef = useRef<HTMLDivElement>(null);
@@ -654,6 +650,7 @@ export function Hero() {
     /* ---------- intro ---------- */
     function revealCopy() {
       root.classList.remove("vh-hold");
+      root.classList.add("vh-in");
       setRevealed(true);
     }
 
@@ -675,16 +672,16 @@ export function Hero() {
 
     let introRun = 0;
 
-    async function intro() {
+    async function intro(skip = false) {
       const id = ++introRun;
       introDone = false;
       stopAuto();
       field.classList.remove("vh-live");
       demo?.classList.remove("vh-show");
       if (active) deactivate(active);
-      for (const T of tiles) T.free = reduce;
+      for (const T of tiles) T.free = reduce || skip;
 
-      if (reduce) {
+      if (reduce || skip) {
         revealCopy();
         for (const T of tiles) {
           T.x = T.y = 0;
@@ -696,6 +693,7 @@ export function Hero() {
       }
 
       window.scrollTo(0, 0);
+      root.classList.remove("vh-in");
       root.classList.add("vh-hold");
       setRevealed(false);
 
@@ -826,14 +824,16 @@ export function Hero() {
 
     /* ---------- boot ---------- */
     build();
-    replayHandler.current = intro;
+    replayHandler.current = () => intro();
+    // Arriving on /#section: the intro scrolls to the top, so skip it.
+    const deepLinked = window.location.hash.length > 1;
 
     if (document.fonts?.ready) {
       Promise.race([document.fonts.ready, wait(1200)]).then(() => {
-        if (!disposed) intro();
+        if (!disposed) intro(deepLinked);
       });
     } else {
-      intro();
+      intro(deepLinked);
     }
 
     field.addEventListener("pointermove", onPointerMove);
@@ -924,87 +924,13 @@ export function Hero() {
       themeObserver.disconnect();
       field.innerHTML = "";
       replayHandler.current = null;
-      root.classList.remove("vh-hold");
+      root.classList.remove("vh-hold", "vh-in");
     };
   }, []);
 
   return (
     <div className={`vh-root ${revealed ? "vh-ready" : ""}`}>
       <div className="vh-wrap">
-        <header className="vh-nav vd-nav">
-          <a
-            className="vh-brand"
-            href="#top"
-            aria-label="Vibrancy Digital home"
-          >
-            <BrandMark className="vh-brand-mark" />
-            Vibrancy Digital
-          </a>
-          <nav className="vh-links" aria-label="Primary">
-            {navLinks.map((link, index) => (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={index === 0 ? "page" : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <div className="vh-actions">
-            <ThemeToggle className="vh-toggle" />
-            <a className="vh-contact" href="#contact">
-              Contact
-            </a>
-            <a className="vh-book" href="#contact">
-              Book a call
-            </a>
-            <button
-              className="vh-menu-btn"
-              type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <path
-                  d="M2.5 5.5h13M2.5 12.5h13"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-          </div>
-          <AnimatePresence>
-            {menuOpen && (
-              <motion.div
-                className="vh-sheet"
-                initial={{ opacity: 0, y: -10, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {navLinks.map((link) => (
-                  <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
-                    {link.label}
-                  </a>
-                ))}
-                <a href="#contact" onClick={() => setMenuOpen(false)}>
-                  Contact
-                </a>
-                <a
-                  className="vh-book"
-                  href="#contact"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Book a call
-                </a>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </header>
-
         <section className="vh-hero" id="top">
           <div className="vh-copy hero-copy">
             <div className="vh-eyebrow">

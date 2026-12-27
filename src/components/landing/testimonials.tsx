@@ -38,8 +38,6 @@ export function Testimonials() {
       <span className="tst-blob tst-blob-a" aria-hidden="true" />
       <span className="tst-blob tst-blob-b" aria-hidden="true" />
       <span className="tst-blob tst-blob-c" aria-hidden="true" />
-      <span className="tst-obj tst-obj-sphere" aria-hidden="true" />
-      <span className="tst-obj tst-obj-torus" aria-hidden="true" />
 
       <div className="vd-container">
         <div className="tst-head">
@@ -53,48 +51,63 @@ export function Testimonials() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.12} y={34}>
-          <div
-            className="tst-quote"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            <span className="tst-quote-mark" aria-hidden="true">
-              &ldquo;
-            </span>
-            <div className="tst-quote-inner" aria-live="polite">
-              <AnimatePresence mode="wait" initial={false} custom={direction}>
-                <motion.div
-                  key={index}
-                  className="tst-slide"
-                  custom={direction}
-                  initial={{ opacity: 0, x: direction * 36 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: direction * -36 }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                >
-                  <div className="tst-stars">★★★★★</div>
-                  <blockquote className="tst-quote-text">
-                    &ldquo;{active.quote}&rdquo;
-                  </blockquote>
-                  <div className="tst-author">
-                    <Image
-                      src={active.photo}
-                      alt=""
-                      width={52}
-                      height={52}
-                      className="tst-author-photo"
-                    />
-                    <div>
-                      <b>{active.name}</b>
-                      <span>{active.role}</span>
+        <div className="tst-stage">
+          <span className="tst-obj tst-obj-ring" aria-hidden="true">
+            <Image
+              src="/images/objects/ring.webp"
+              alt=""
+              width={200}
+              height={200}
+            />
+          </span>
+          <span className="tst-obj tst-obj-blob" aria-hidden="true">
+            <Image
+              src="/images/objects/blob.webp"
+              alt=""
+              width={260}
+              height={260}
+            />
+          </span>
+          <Reveal delay={0.12} y={34}>
+            <div
+              className="tst-quote"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+            >
+              <div className="tst-quote-inner" aria-live="polite">
+                <AnimatePresence mode="wait" initial={false} custom={direction}>
+                  <motion.div
+                    key={index}
+                    className="tst-slide"
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 36 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: direction * -36 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                  >
+                    <div className="tst-stars">★★★★★</div>
+                    <blockquote className="tst-quote-text">
+                      &ldquo;{active.quote}&rdquo;
+                    </blockquote>
+                    <div className="tst-author">
+                      <Image
+                        src={active.photo}
+                        alt=""
+                        width={52}
+                        height={52}
+                        className="tst-author-photo"
+                      />
+                      <div>
+                        <b>{active.name}</b>
+                        <span>{active.role}</span>
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         <div className="tst-controls">
           <motion.button
@@ -109,7 +122,7 @@ export function Testimonials() {
           </motion.button>
           <motion.button
             type="button"
-            className="tst-nav"
+            className="tst-nav tst-nav-next"
             aria-label="Next testimonial"
             onClick={() => paginate(1)}
             whileHover={reduce ? undefined : { y: -2 }}

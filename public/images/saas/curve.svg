@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="399.5" height="170" viewBox="0 0 399.5 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Payback curve">
+<g id="Vector">
+<path d="M1.75013 110H397.75Z" fill="black"/>
+<path d="M1.75013 110H3.75013M397.75 110H395.75M8.75013 110H12.7501M17.7501 110H21.7501M26.7501 110H30.7501M35.7501 110H39.7501M44.7501 110H48.7501M53.7501 110H57.7501M62.7501 110H66.7501M71.7501 110H75.7501M80.7501 110H84.7501M89.7501 110H93.7501M98.7501 110H102.75M107.75 110H111.75M116.75 110H120.75M125.75 110H129.75M134.75 110H138.75M143.75 110H147.75M152.75 110H156.75M161.75 110H165.75M170.75 110H174.75M179.75 110H183.75M188.75 110H192.75M197.75 110H201.75M206.75 110H210.75M215.75 110H219.75M224.75 110H228.75M233.75 110H237.75M242.75 110H246.75M251.75 110H255.75M260.75 110H264.75M269.75 110H273.75M278.75 110H282.75M287.75 110H291.75M296.75 110H300.75M305.75 110H309.75M314.75 110H318.75M323.75 110H327.75M332.75 110H336.75M341.75 110H345.75M350.75 110H354.75M359.75 110H363.75M368.75 110H372.75M377.75 110H381.75M386.75 110H390.75" stroke="#0A1230" stroke-opacity="0.18"/>
+</g>
+<path id="Vector_2" d="M208.75 110C268.75 70 307.75 30 397.75 14V110H208.75Z" fill="url(#paint0_linear_0_32)"/>
+<path id="Vector_3" d="M1.75013 158C81.7501 150 151.75 130 208.75 110C265.75 90 307.75 30 397.75 14" stroke-width="3.5" stroke-linecap="round" stroke="url(#paint1_linear_0_32)"/>
+<path id="Vector_4" d="M208.75 118C213.168 118 216.75 114.418 216.75 110C216.75 105.582 213.168 102 208.75 102C204.332 102 200.75 105.582 200.75 110C200.75 114.418 204.332 118 208.75 118Z" fill="white" stroke-width="3.5" stroke="#2F5BFF"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_32" x1="1.75014" y1="2.73188e-07" x2="1.75014" y2="110" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2F5BFF" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#2F5BFF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_32" x1="1.75013" y1="-1.96695e-06" x2="397.75" y2="-1.96695e-06" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E5484D"/>
+<stop offset="0.5" stop-color="#2F5BFF"/>
+<stop offset="1" stop-color="#19A7F0"/>
+</linearGradient>
+</defs>
+</svg>

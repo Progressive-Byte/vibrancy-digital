@@ -1,20 +1,20 @@
 export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "AI Marketing", href: "#ai" },
-  { label: "Insights", href: "#insights" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
+  { label: "Process", href: "/#process" },
+  { label: "AI Marketing", href: "/services/ai-marketing" },
+  { label: "Insights", href: "/#insights" },
 ];
 
 export const clientLogos = [
-  { name: "Bashundhara", className: "logo-bold" },
-  { name: "Renata PLC", className: "logo-italic" },
-  { name: "sovware", className: "logo-wide" },
-  { name: "Themexpert", className: "logo-mono" },
-  { name: "Ministry of Commerce", className: "logo-serif" },
-  { name: "HiqmaTrip", className: "logo-bold" },
-  { name: "Easytrax", className: "logo-wide" },
-  { name: "Autonemo", className: "logo-italic" },
+  { name: "Bashundhara Group", src: "/images/logos/bashundhara.svg", width: 120, height: 42 },
+  { name: "Renata PLC", src: "/images/logos/renata.webp", width: 101, height: 41 },
+  { name: "Sovware", src: "/images/logos/sovware.webp", width: 88, height: 18 },
+  { name: "ThemeXpert", src: "/images/logos/themexpert.svg", width: 108, height: 42 },
+  { name: "Ministry of Commerce", src: "/images/logos/commerce.svg", width: 82, height: 42 },
+  { name: "HiqmaTrip", src: "/images/logos/hiqmatrip.svg", width: 85, height: 42 },
+  { name: "Easytrax", src: "/images/logos/easytrax.svg", width: 62, height: 42 },
+  { name: "Autonemo", src: "/images/logos/autonemo.svg", width: 77, height: 42 },
 ];
 
 export const positioning = {
@@ -79,7 +79,8 @@ export const workProjects: WorkProject[] = [
 export const aiSpotlight = {
   label: "(04) AI MARKETING",
   titleLead: "Your buyers now ask AI.",
-  titleGrad: "Will it recommend you?",
+  titleRest: "Will it",
+  titleGrad: "recommend you?",
   body: "Search is shifting to ChatGPT, Perplexity and Google AI Overviews. We run traditional SEO and generative engine optimization side by side, so your product shows up in both.",
   checklist: [
     "AI visibility audit across 4 major AI engines",
@@ -131,12 +132,12 @@ export const resultCases = [
 ] as const;
 
 export const partners = [
-  { name: "Google", role: "Premier Partner", mark: "google" },
-  { name: "Meta", role: "Business Partner", mark: "meta" },
-  { name: "HubSpot", role: "Solutions Partner", mark: "hubspot" },
-  { name: "Semrush", role: "Agency Partner", mark: "semrush" },
-  { name: "Shopify", role: "Plus Partner", mark: "shopify" },
-  { name: "Microsoft", role: "Advertising Partner", mark: "microsoft" },
+  { name: "Google", role: "Premier Partner", logo: { src: "/images/partners/google.webp", width: 37, height: 38 } },
+  { name: "Meta", role: "Business Partner", logo: { src: "/images/partners/meta.webp", width: 58, height: 38 } },
+  { name: "HubSpot", role: "Solutions Partner", logo: { src: "/images/partners/hubspot.webp", width: 118, height: 34 } },
+  { name: "Semrush", role: "Agency Partner", logo: { src: "/images/partners/semrush.webp", width: 40, height: 40 } },
+  { name: "Shopify", role: "Plus Partner", logo: { src: "/images/partners/shopify.webp", width: 42, height: 42 } },
+  { name: "Microsoft", role: "Advertising Partner", logo: { src: "/images/partners/microsoft.webp", width: 36, height: 36 } },
 ] as const;
 
 export const ratings = [
@@ -144,26 +145,35 @@ export const ratings = [
     platform: "Clutch reviews",
     score: "4.9",
     caption: "Based on 48 verified reviews",
-    mark: "clutch",
+    logo: { src: "/images/partners/clutch.webp", width: 30, height: 30 },
+    wordmark: false,
     avatars: ["/images/people/alli.jpg", "/images/people/talisha.jpeg", "/images/people/screen-shot.png"],
   },
   {
     platform: "G2 reviews",
     score: "4.8",
     caption: "Leader in Marketing Agencies",
-    mark: "g2",
-    avatars: ["/images/people/roderick.png", "/images/people/amy.png", "/images/people/talisha.jpeg"],
+    logo: { src: "/images/partners/g2.svg", width: 29, height: 30 },
+    wordmark: false,
+    avatars: ["/images/people/roderick.png", "/images/people/amy.png", "/images/people/molly.webp"],
   },
   {
-    platform: "Google",
+    platform: "Google Customer Reviews",
     score: "5.0",
     caption: "From 60+ client reviews",
-    mark: "google",
-    avatars: ["/images/people/talisha.jpeg", "/images/people/amy.png", "/images/people/alli.jpg"],
+    logo: { src: "/images/partners/google-reviews.webp", width: 83, height: 38 },
+    wordmark: true,
+    avatars: ["/images/people/talisha.jpeg", "/images/people/molly.webp", "/images/people/alli.jpg"],
   },
 ] as const;
 
-export const techLogos = ["Stackly", "Flowdesk", "Northwind", "Kora", "Lumen"];
+export const techLogos = [
+  { name: "Acme Corp", src: "/images/logos/acme.svg", width: 168 },
+  { name: "FocalPoint", src: "/images/logos/focalpoint.svg", width: 166 },
+  { name: "Segment", src: "/images/logos/segment.svg", width: 148 },
+  { name: "Polymath", src: "/images/logos/polymath.svg", width: 148 },
+  { name: "Luminous", src: "/images/logos/luminous.svg", width: 146 },
+];
 
 export const comparisonRows = [
   {
@@ -199,10 +209,10 @@ export const comparisonRows = [
 ];
 
 export const teamMembers = [
-  { name: "Arif Rahman", role: "Founder & CEO", initials: "AR", tone: "blue" },
-  { name: "Nadia Karim", role: "Head of Growth", initials: "NK", tone: "violet" },
-  { name: "Daniel Brooks", role: "Paid Media Lead", initials: "DB", tone: "sky" },
-  { name: "Tanvir Hasan", role: "SEO & AI Search Lead", initials: "TH", tone: "indigo" },
+  { name: "Arif Rahman", role: "Founder & CEO", photo: "/images/team/arif.webp" },
+  { name: "Nadia Karim", role: "Head of Growth", photo: "/images/team/nadia.webp" },
+  { name: "Daniel Brooks", role: "Paid Media Lead", photo: "/images/team/daniel.webp" },
+  { name: "Tanvir Hasan", role: "SEO & AI Search Lead", photo: "/images/team/tanvir.webp" },
 ] as const;
 
 export const testimonials = [
@@ -243,23 +253,23 @@ export const insights = [
     author: "Nadia Karim",
     readTime: "8 min read",
     photo: "/images/people/amy.png",
-    tone: "ai",
+    cover: "/images/insights/ai-search.webp",
   },
   {
     category: "PAID ADS",
     title: "The B2B LinkedIn ads framework behind $1.8M in pipeline",
     author: "Daniel Brooks",
     readTime: "6 min read",
-    photo: "/images/people/roderick.png",
-    tone: "paid",
+    photo: "/images/people/about-02.webp",
+    cover: "/images/insights/paid-ads.webp",
   },
   {
     category: "APP MARKETING",
     title: "ASO checklist: 21 fixes that lifted installs by 60%",
     author: "Arif Rahman",
     readTime: "10 min read",
-    photo: "/images/people/screen-shot.png",
-    tone: "app",
+    photo: "/images/people/about-03.webp",
+    cover: "/images/insights/app-marketing.webp",
   },
 ] as const;
 
@@ -296,21 +306,46 @@ export const faqs = [
   },
 ];
 
-export const footerServices = [
-  "Digital Marketing Strategy",
-  "SaaS & App Marketing",
-  "Content Marketing",
-  "SEO",
-  "Web Design & Development",
-  "Marketing Automation",
-  "AI Marketing",
+export const contactFaqs = [
+  faqs[0],
+  faqs[1],
+  {
+    question: "How fast can you start?",
+    answer:
+      "We start as soon as you approve the proposal that follows your free growth audit. It includes the start date and what we need from your side, so you can plan around it.",
+  },
+  {
+    question: "Do you work with companies outside Bangladesh?",
+    answer:
+      "Yes. We are based in Dhaka (GMT+6) and work with teams worldwide. We agree meeting times and a reporting rhythm that suit your time zone.",
+  },
+  faqs[4],
+  faqs[5],
+];
+
+export const contactSteps = [
+  {
+    num: "01",
+    title: "We reply",
+    text: "A senior strategist answers within one working day.",
+  },
+  {
+    num: "02",
+    title: "A 20-minute call",
+    text: "We learn about your product, goals and numbers. No pitch deck.",
+  },
+  {
+    num: "03",
+    title: "Your free audit",
+    text: "A short audit with the first fixes we’d make — yours to keep, whatever you decide.",
+  },
 ];
 
 export const footerCompany = [
-  { label: "About", href: "#difference" },
-  { label: "Case studies", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "Insights", href: "#insights" },
-  { label: "Careers", href: "#team" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Case studies", href: "/#work" },
+  { label: "Process", href: "/#process" },
+  { label: "Insights", href: "/#insights" },
+  { label: "Careers", href: "/about#careers" },
+  { label: "Contact", href: "/contact" },
 ];

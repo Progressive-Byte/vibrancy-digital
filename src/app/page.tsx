@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AiSpotlight } from "@/components/landing/ai-spotlight";
 import { Faq } from "@/components/landing/faq";
 import { FinalCta } from "@/components/landing/final-cta";
-import { Footer } from "@/components/landing/footer";
 import { Hero } from "@/components/landing/hero";
 import { Insights } from "@/components/landing/insights";
 import { LogoStrip, Positioning } from "@/components/landing/intro-sections";
@@ -47,7 +46,6 @@ export default function Home() {
       <Insights />
       <Faq />
       <FinalCta />
-      <Footer />
     </main>
   );
 }
