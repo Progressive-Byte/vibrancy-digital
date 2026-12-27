@@ -789,3 +789,10 @@
 .team-cell:hover .team-photo img {
   transform: scale(1.04);
 }
+
+/* A logo uploaded in the dashboard may have other proportions. */
+.pt-plate img,
+.pt-rating-plate img,
+.pt-tech-logos img {
+  object-fit: contain;
+}

@@ -15,7 +15,7 @@ export function serviceMetadata({
   path,
   title,
   description,
-}: ServicePage): Metadata {
+}: Pick<ServicePage, "path" | "title" | "description">): Metadata {
   const social = {
     title: `${title} | ${siteConfig.name}`,
     description,
@@ -42,7 +42,7 @@ export function serviceJsonLd({
   name,
   serviceType,
   description,
-}: ServicePage) {
+}: Omit<ServicePage, "title">) {
   const url = `${siteConfig.url}${path}`;
   return JSON.stringify({
     "@context": "https://schema.org",

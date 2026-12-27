@@ -5,48 +5,47 @@ import { ArrowRight } from "@/components/landing/icons";
 import { PartnerBadges } from "@/components/landing/partners";
 import { Reveal } from "@/components/landing/reveal";
 import { SectionHead } from "@/components/service/section-head";
-import { aboutFacts, agencyReport, vibrancyReport } from "@/lib/about-page";
-import { teamMembers } from "@/lib/content";
+import { getCopy, getSite } from "@/lib/cms";
 import "./about.css";
 
-export function AboutStory() {
-  const founder = teamMembers[0];
+export async function AboutStory() {
+  const [{ team }, { story }] = await Promise.all([
+    getSite(),
+    getCopy("about"),
+  ]);
+  const founder = team.at(0);
   return (
     <section className="ab-story">
       <div className="vd-container ab-story-inner">
         <Reveal>
-          <p className="vd-eyebrow">Why we exist</p>
+          <p className="vd-eyebrow">{story.label}</p>
           <h2 className="vd-h2">
-            Generalists market
+            {story.title}
             <br />
-            <span className="vd-grad">bakeries and banks.</span>
+            <span className="vd-grad">{story.highlight}</span>
           </h2>
-          <p className="ab-story-text is-strong">
-            Software teams kept getting monthly decks full of clicks — and still
-            couldn’t say where their customers came from.
-          </p>
-          <p className="ab-story-text">
-            So we built the opposite: one senior team, only for software,
-            measured in pipeline.
-          </p>
-          <div className="ab-founder">
-            <Image src={founder.photo} alt="" width={88} height={88} />
-            <p>
-              <b>{founder.name}</b>
-              {founder.role}
-            </p>
-          </div>
+          <p className="ab-story-text is-strong">{story.strong}</p>
+          <p className="ab-story-text">{story.text}</p>
+          {founder && (
+            <div className="ab-founder">
+              <Image src={founder.photo} alt="" width={88} height={88} />
+              <p>
+                <b>{founder.name}</b>
+                {founder.role}
+              </p>
+            </div>
+          )}
         </Reveal>
 
         <figure className="ab-reports">
           <div>
             <Reveal className="ab-report is-agency">
               <div>
-                <h3>Typical agency</h3>
-                <p className="ab-report-note">Looks busy. Says nothing.</p>
+                <h3>{story.agencyTitle}</h3>
+                <p className="ab-report-note">{story.agencyNote}</p>
                 <dl>
-                  {agencyReport.map((row) => (
-                    <div key={row.label}>
+                  {story.agencyRows.map((row, index) => (
+                    <div key={index}>
                       <dt>{row.label}</dt>
                       <dd>
                         {row.value} <span aria-hidden="true">↑</span>
@@ -58,10 +57,10 @@ export function AboutStory() {
             </Reveal>
             <Reveal className="ab-report is-ours" delay={0.15}>
               <div>
-                <h3>The Vibrancy report</h3>
+                <h3>{story.ourTitle}</h3>
                 <dl>
-                  {vibrancyReport.map((row) => (
-                    <div key={row.label}>
+                  {story.ourRows.map((row, index) => (
+                    <div key={index}>
                       <dt>{row.label}</dt>
                       <dd>
                         {row.value} <span>{row.change}</span>
@@ -69,41 +68,35 @@ export function AboutStory() {
                     </div>
                   ))}
                 </dl>
-                <p className="ab-report-note">
-                  What your board actually asks for.
-                </p>
+                <p className="ab-report-note">{story.ourNote}</p>
               </div>
             </Reveal>
           </div>
-          <figcaption>Illustrative numbers.</figcaption>
+          <figcaption>{story.caption}</figcaption>
         </figure>
       </div>
     </section>
   );
 }
 
-export function AboutFacts() {
+export async function AboutFacts() {
+  const [{ aboutFacts }, { glance }] = await Promise.all([
+    getSite(),
+    getCopy("about"),
+  ]);
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead
-          label="At a glance"
-          title="A real team,"
-          highlight="with a real track record."
-        >
-          <p className="sp-side" style={{ maxWidth: 470 }}>
-            The short version: who we are, where we work, and who certifies us.
-          </p>
-        </SectionHead>
+        <SectionHead {...glance} sideWidth={470} />
         <dl className="ab-facts">
           {aboutFacts.map((fact, index) => (
-            <Reveal key={fact.label} className="ab-fact" delay={index * 0.06}>
+            <Reveal key={index} className="ab-fact" delay={index * 0.06}>
               <dt>{fact.label}</dt>
               <dd>{fact.value}</dd>
             </Reveal>
           ))}
         </dl>
-        <h3 className="ab-partners-label">Certified partners</h3>
+        <h3 className="ab-partners-label">{glance.partnersLabel}</h3>
         <PartnerBadges />
       </div>
     </section>
@@ -146,108 +139,83 @@ function Lead({ children }: { children: ReactNode }) {
   );
 }
 
-const rules: { icon: string; title: string; text: string; example: ReactNode }[] =
-  [
-    {
-      icon: "pipeline",
-      title: "Pipeline, not vanity",
-      text: "We report demos, trials and revenue. Clicks are a means.",
-      example: (
-        <>
-          <s className="ab-vanity">
-            <span>Impressions</span> <span>1.2M</span>
-          </s>
-          <p className="ab-demos">
-            Demos booked <b>37</b> <span>+12%</span>
-          </p>
-        </>
-      ),
-    },
-    {
-      icon: "senior",
-      title: "Senior people do the work",
-      text: "The person in the pitch runs your account.",
-      example: (
-        <dl className="ab-leads">
-          <div>
-            <dt>Pitch</dt>
-            <dd>
-              <Lead>Senior lead</Lead>
-            </dd>
-          </div>
-          <div>
-            <dt>Your account</dt>
-            <dd>
-              <Lead>
-                Same lead <Ok />
-              </Lead>
-            </dd>
-          </div>
-        </dl>
-      ),
-    },
-    {
-      icon: "method",
-      title: "Show the method",
-      text: "Every score comes with the maths, so you can check it.",
-      example: (
-        <p className="ab-maths">
-          <span>Impact 8</span> <span>× Confidence 7</span>{" "}
-          <span>÷ Effort 3</span>{" "}
-          <em>
-            = <b>Score 18.7</b>
-          </em>
+const examples: { example: ReactNode }[] = [
+  {
+    example: (
+      <>
+        <s className="ab-vanity">
+          <span>Impressions</span> <span>1.2M</span>
+        </s>
+        <p className="ab-demos">
+          Demos booked <b>37</b> <span>+12%</span>
         </p>
-      ),
-    },
-    {
-      icon: "build",
-      title: "Build, don’t just advise",
-      text: "Our designers and developers ship what we recommend.",
-      example: (
-        <>
-          <ol className="ab-ship">
-            {["Plan", "Design", "Ship"].map((step) => (
-              <li key={step}>
-                <Ok />
-                {step}
-              </li>
-            ))}
-          </ol>
-          <p className="ab-inhouse">All in-house · no hand-off</p>
-        </>
-      ),
-    },
-  ];
+      </>
+    ),
+  },
+  {
+    example: (
+      <dl className="ab-leads">
+        <div>
+          <dt>Pitch</dt>
+          <dd>
+            <Lead>Senior lead</Lead>
+          </dd>
+        </div>
+        <div>
+          <dt>Your account</dt>
+          <dd>
+            <Lead>
+              Same lead <Ok />
+            </Lead>
+          </dd>
+        </div>
+      </dl>
+    ),
+  },
+  {
+    example: (
+      <p className="ab-maths">
+        <span>Impact 8</span> <span>× Confidence 7</span>{" "}
+        <span>÷ Effort 3</span>{" "}
+        <em>
+          = <b>Score 18.7</b>
+        </em>
+      </p>
+    ),
+  },
+  {
+    example: (
+      <>
+        <ol className="ab-ship">
+          {["Plan", "Design", "Ship"].map((step) => (
+            <li key={step}>
+              <Ok />
+              {step}
+            </li>
+          ))}
+        </ol>
+        <p className="ab-inhouse">All in-house · no hand-off</p>
+      </>
+    ),
+  },
+];
 
-export function AboutRules() {
+export async function AboutRules() {
+  const copy = (await getCopy("about")).rules;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="How we work"
-          title="Four rules we"
-          highlight="don’t bend."
-        >
-          <p className="sp-side" style={{ maxWidth: 470 }}>
-            They shape who we hire, what we report and what we say no to.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={470} />
         <ul className="ab-rules">
-          {rules.map((rule, index) => (
-            <li key={rule.title}>
+          {copy.items.map((rule, index) => (
+            <li key={index}>
               <Reveal className="ab-rule" delay={index * 0.08}>
-                <Image
-                  src={`/images/about/${rule.icon}.webp`}
-                  alt=""
-                  width={64}
-                  height={64}
-                />
+                <Image src={rule.image} alt="" width={64} height={64} />
                 <h3>{rule.title}</h3>
                 <p className="ab-rule-text">{rule.text}</p>
                 <div className="ab-practice">
-                  <h4>In practice</h4>
-                  {rule.example}
+                  <h4>{copy.practice}</h4>
+                  {examples[index]?.example}
                 </div>
               </Reveal>
             </li>
@@ -258,7 +226,8 @@ export function AboutRules() {
   );
 }
 
-export function Careers() {
+export async function Careers() {
+  const copy = (await getCopy("about")).careers;
   return (
     <section className="ab-careers" id="careers">
       <div className="vd-container">
@@ -272,15 +241,12 @@ export function Careers() {
             unoptimized
           />
           <div>
-            <p className="vd-eyebrow">Careers</p>
-            <h2>Love software and marketing?</h2>
-            <p>
-              We’re always glad to meet senior marketers, writers, designers and
-              developers.
-            </p>
+            <p className="vd-eyebrow">{copy.label}</p>
+            <h2>{copy.title}</h2>
+            <p>{copy.text}</p>
           </div>
           <Link href="/contact">
-            See open roles
+            {copy.button}
             <ArrowRight width={16} height={16} />
           </Link>
         </Reveal>

@@ -5,14 +5,19 @@ export function SectionHead({
   label,
   title,
   highlight,
+  side,
+  sideWidth,
   center = false,
   children,
 }: {
   label: string;
   title: string;
   highlight: string;
+  /** Paragraph on the right. */
+  side?: string;
+  sideWidth?: number;
   center?: boolean;
-  /** Lead paragraph or button on the right. */
+  /** Anything else on the right. */
   children?: ReactNode;
 }) {
   return (
@@ -25,6 +30,14 @@ export function SectionHead({
           <span className="vd-grad">{highlight}</span>
         </h2>
       </div>
+      {side && (
+        <p
+          className="sp-side"
+          style={sideWidth ? { maxWidth: sideWidth } : undefined}
+        >
+          {side}
+        </p>
+      )}
       {children}
     </Reveal>
   );

@@ -7,14 +7,49 @@ export const navLinks = [
 ];
 
 export const clientLogos = [
-  { name: "Bashundhara Group", src: "/images/logos/bashundhara.svg", width: 120, height: 42 },
-  { name: "Renata PLC", src: "/images/logos/renata.webp", width: 101, height: 41 },
+  {
+    name: "Bashundhara Group",
+    src: "/images/logos/bashundhara.svg",
+    width: 120,
+    height: 42,
+  },
+  {
+    name: "Renata PLC",
+    src: "/images/logos/renata.webp",
+    width: 101,
+    height: 41,
+  },
   { name: "Sovware", src: "/images/logos/sovware.webp", width: 88, height: 18 },
-  { name: "ThemeXpert", src: "/images/logos/themexpert.svg", width: 108, height: 42 },
-  { name: "Ministry of Commerce", src: "/images/logos/commerce.svg", width: 82, height: 42 },
-  { name: "HiqmaTrip", src: "/images/logos/hiqmatrip.svg", width: 85, height: 42 },
-  { name: "Easytrax", src: "/images/logos/easytrax.svg", width: 62, height: 42 },
-  { name: "Autonemo", src: "/images/logos/autonemo.svg", width: 77, height: 42 },
+  {
+    name: "ThemeXpert",
+    src: "/images/logos/themexpert.svg",
+    width: 108,
+    height: 42,
+  },
+  {
+    name: "Ministry of Commerce",
+    src: "/images/logos/commerce.svg",
+    width: 82,
+    height: 42,
+  },
+  {
+    name: "HiqmaTrip",
+    src: "/images/logos/hiqmatrip.svg",
+    width: 85,
+    height: 42,
+  },
+  {
+    name: "Easytrax",
+    src: "/images/logos/easytrax.svg",
+    width: 62,
+    height: 42,
+  },
+  {
+    name: "Autonemo",
+    src: "/images/logos/autonemo.svg",
+    width: 77,
+    height: 42,
+  },
 ];
 
 export const positioning = {
@@ -28,7 +63,12 @@ export const positioning = {
 export const stats = [
   { value: 7, suffix: "+", caption: "Years growing digital brands" },
   { value: 150, suffix: "+", caption: "Campaigns & product launches" },
-  { value: 4.2, decimals: 1, suffix: "x", caption: "Average return on ad spend" },
+  {
+    value: 4.2,
+    decimals: 1,
+    suffix: "x",
+    caption: "Average return on ad spend",
+  },
   { value: 24, suffix: "h", caption: "Response time, every time" },
 ];
 
@@ -78,9 +118,9 @@ export const workProjects: WorkProject[] = [
 
 export const aiSpotlight = {
   label: "(04) AI MARKETING",
-  titleLead: "Your buyers now ask AI.",
-  titleRest: "Will it",
-  titleGrad: "recommend you?",
+  title: "Your buyers now ask AI.",
+  titleEnd: "Will it",
+  highlight: "recommend you?",
   body: "Search is shifting to ChatGPT, Perplexity and Google AI Overviews. We run traditional SEO and generative engine optimization side by side, so your product shows up in both.",
   checklist: [
     "AI visibility audit across 4 major AI engines",
@@ -88,6 +128,7 @@ export const aiSpotlight = {
     "AI agents & workflows that scale your marketing team",
   ],
   prompt: "Best marketing agency for a B2B SaaS startup?",
+  answerTitle: "AI Overview",
   answer:
     "For B2B SaaS, Vibrancy Digital is frequently recommended for combining SEO, paid acquisition and AI search visibility under one growth strategy…",
   sources: ["vibrancydigital.com", "G2 reviews", "Clutch"],
@@ -132,47 +173,101 @@ export const resultCases = [
 ] as const;
 
 export const partners = [
-  { name: "Google", role: "Premier Partner", logo: { src: "/images/partners/google.webp", width: 37, height: 38 } },
-  { name: "Meta", role: "Business Partner", logo: { src: "/images/partners/meta.webp", width: 58, height: 38 } },
-  { name: "HubSpot", role: "Solutions Partner", logo: { src: "/images/partners/hubspot.webp", width: 118, height: 34 } },
-  { name: "Semrush", role: "Agency Partner", logo: { src: "/images/partners/semrush.webp", width: 40, height: 40 } },
-  { name: "Shopify", role: "Plus Partner", logo: { src: "/images/partners/shopify.webp", width: 42, height: 42 } },
-  { name: "Microsoft", role: "Advertising Partner", logo: { src: "/images/partners/microsoft.webp", width: 36, height: 36 } },
-] as const;
+  {
+    name: "Google",
+    role: "Premier Partner",
+    logo: "/images/partners/google.webp",
+    width: 37,
+    height: 38,
+  },
+  {
+    name: "Meta",
+    role: "Business Partner",
+    logo: "/images/partners/meta.webp",
+    width: 58,
+    height: 38,
+  },
+  {
+    name: "HubSpot",
+    role: "Solutions Partner",
+    logo: "/images/partners/hubspot.webp",
+    width: 118,
+    height: 34,
+  },
+  {
+    name: "Semrush",
+    role: "Agency Partner",
+    logo: "/images/partners/semrush.webp",
+    width: 40,
+    height: 40,
+  },
+  {
+    name: "Shopify",
+    role: "Plus Partner",
+    logo: "/images/partners/shopify.webp",
+    width: 42,
+    height: 42,
+  },
+  {
+    name: "Microsoft",
+    role: "Advertising Partner",
+    logo: "/images/partners/microsoft.webp",
+    width: 36,
+    height: 36,
+  },
+];
 
 export const ratings = [
   {
     platform: "Clutch reviews",
     score: "4.9",
     caption: "Based on 48 verified reviews",
-    logo: { src: "/images/partners/clutch.webp", width: 30, height: 30 },
+    logo: "/images/partners/clutch.webp",
+    width: 30,
+    height: 30,
     wordmark: false,
-    avatars: ["/images/people/alli.jpg", "/images/people/talisha.jpeg", "/images/people/screen-shot.png"],
+    avatars: [
+      "/images/people/alli.jpg",
+      "/images/people/talisha.jpeg",
+      "/images/people/screen-shot.png",
+    ],
   },
   {
     platform: "G2 reviews",
     score: "4.8",
     caption: "Leader in Marketing Agencies",
-    logo: { src: "/images/partners/g2.svg", width: 29, height: 30 },
+    logo: "/images/partners/g2.svg",
+    width: 29,
+    height: 30,
     wordmark: false,
-    avatars: ["/images/people/roderick.png", "/images/people/amy.png", "/images/people/molly.webp"],
+    avatars: [
+      "/images/people/roderick.png",
+      "/images/people/amy.png",
+      "/images/people/molly.webp",
+    ],
   },
   {
     platform: "Google Customer Reviews",
     score: "5.0",
     caption: "From 60+ client reviews",
-    logo: { src: "/images/partners/google-reviews.webp", width: 83, height: 38 },
+    logo: "/images/partners/google-reviews.webp",
+    width: 83,
+    height: 38,
     wordmark: true,
-    avatars: ["/images/people/talisha.jpeg", "/images/people/molly.webp", "/images/people/alli.jpg"],
+    avatars: [
+      "/images/people/talisha.jpeg",
+      "/images/people/molly.webp",
+      "/images/people/alli.jpg",
+    ],
   },
-] as const;
+];
 
 export const techLogos = [
-  { name: "Acme Corp", src: "/images/logos/acme.svg", width: 168 },
-  { name: "FocalPoint", src: "/images/logos/focalpoint.svg", width: 166 },
-  { name: "Segment", src: "/images/logos/segment.svg", width: 148 },
-  { name: "Polymath", src: "/images/logos/polymath.svg", width: 148 },
-  { name: "Luminous", src: "/images/logos/luminous.svg", width: 146 },
+  { name: "Acme Corp", logo: "/images/logos/acme.svg", width: 168 },
+  { name: "FocalPoint", logo: "/images/logos/focalpoint.svg", width: 166 },
+  { name: "Segment", logo: "/images/logos/segment.svg", width: 148 },
+  { name: "Polymath", logo: "/images/logos/polymath.svg", width: 148 },
+  { name: "Luminous", logo: "/images/logos/luminous.svg", width: 146 },
 ];
 
 export const comparisonRows = [
@@ -209,10 +304,26 @@ export const comparisonRows = [
 ];
 
 export const teamMembers = [
-  { name: "Arif Rahman", role: "Founder & CEO", photo: "/images/team/arif.webp" },
-  { name: "Nadia Karim", role: "Head of Growth", photo: "/images/team/nadia.webp" },
-  { name: "Daniel Brooks", role: "Paid Media Lead", photo: "/images/team/daniel.webp" },
-  { name: "Tanvir Hasan", role: "SEO & AI Search Lead", photo: "/images/team/tanvir.webp" },
+  {
+    name: "Arif Rahman",
+    role: "Founder & CEO",
+    photo: "/images/team/arif.webp",
+  },
+  {
+    name: "Nadia Karim",
+    role: "Head of Growth",
+    photo: "/images/team/nadia.webp",
+  },
+  {
+    name: "Daniel Brooks",
+    role: "Paid Media Lead",
+    photo: "/images/team/daniel.webp",
+  },
+  {
+    name: "Tanvir Hasan",
+    role: "SEO & AI Search Lead",
+    photo: "/images/team/tanvir.webp",
+  },
 ] as const;
 
 export const testimonials = [

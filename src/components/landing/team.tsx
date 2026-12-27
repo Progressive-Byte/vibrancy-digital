@@ -1,43 +1,44 @@
-import { teamMembers } from "@/lib/content";
+import { getCopy, getSite } from "@/lib/cms";
 import Image from "next/image";
 import { ArrowRight } from "./icons";
 import { Reveal } from "./reveal";
 import "./later-sections.css";
 
-export function Team({
-  label = "(09) THE TEAM",
+export async function Team({
+  label,
   hiringHref = "#contact",
 }: {
   label?: string;
   hiringHref?: string;
 }) {
+  const [{ team }, { team: copy }] = await Promise.all([
+    getSite(),
+    getCopy("home"),
+  ]);
+  if (team.length === 0) return null;
   return (
     <section className="team" id="team">
       <div className="vd-container">
         <div className="team-head">
           <div>
             <Reveal>
-              <p className="vd-eyebrow">{label}</p>
+              <p className="vd-eyebrow">{label ?? copy.label}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="vd-h2 team-title">
-                The people behind
+                {copy.title}
                 <br />
-                <span className="vd-grad">your growth.</span>
+                <span className="vd-grad">{copy.highlight}</span>
               </h2>
             </Reveal>
           </div>
           <div className="team-intro">
             <Reveal delay={0.12}>
-              <p className="vd-body">
-                25+ strategists, performance marketers, writers, designers and
-                engineers. The senior people you meet on the first call are the
-                ones doing the work.
-              </p>
+              <p className="vd-body">{copy.text}</p>
             </Reveal>
             <Reveal delay={0.18}>
               <a className="team-hiring" href={hiringHref}>
-                We&rsquo;re hiring — see open roles
+                {copy.hiring}
                 <ArrowRight width={15} height={15} />
               </a>
             </Reveal>
@@ -45,7 +46,7 @@ export function Team({
         </div>
 
         <div className="team-grid">
-          {teamMembers.map((member, index) => (
+          {team.map((member, index) => (
             <Reveal
               key={member.name}
               delay={index * 0.08}
@@ -61,7 +62,11 @@ export function Team({
                   />
                   <a
                     className="team-linkedin"
-                    href="#contact"
+                    href={member.linkedin ?? "#contact"}
+                    {...(member.linkedin && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
                     aria-label={`${member.name} on LinkedIn`}
                   >
                     in

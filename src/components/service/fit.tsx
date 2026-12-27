@@ -1,23 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ArrowRight } from "@/components/landing/icons";
 import { Reveal } from "@/components/landing/reveal";
+import { getCopy } from "@/lib/cms";
 
-export function Fit({
-  yesTitle = "A good fit if…",
+export async function Fit({
   yes,
-  noTitle = "Not a fit if…",
   no,
-  children,
+  href = "/contact",
+  ...own
 }: {
-  yesTitle?: string;
   yes: string[];
-  noTitle?: string;
   no: string[];
-  /** Line under the first list. Offers a call by default. */
-  children?: ReactNode;
+  /** Where the line under the first list leads. */
+  href?: string;
+  yesTitle?: string;
+  noTitle?: string;
+  line?: string;
+  link?: string;
 }) {
+  const { fit } = await getCopy("shared");
+  const { yesTitle, noTitle, line, link } = { ...fit, ...own };
   return (
     <div className="sp-fit">
       <Reveal className="sp-fit-card">
@@ -37,14 +40,10 @@ export function Fit({
           ))}
         </ul>
         <p>
-          {children ?? (
-            <>
-              Sounds like you?{" "}
-              <Link href="/contact">
-                Book a 20-min call <ArrowRight width={15} height={15} />
-              </Link>
-            </>
-          )}
+          {line}{" "}
+          <Link href={href}>
+            {link} <ArrowRight width={15} height={15} />
+          </Link>
         </p>
       </Reveal>
       <Reveal className="sp-fit-card is-no" delay={0.08}>

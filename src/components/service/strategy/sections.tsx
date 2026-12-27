@@ -1,26 +1,19 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/landing/icons";
 import { Reveal } from "@/components/landing/reveal";
-import {
-  planContents,
-  planFunnel,
-  strategyMoves,
-  strategyOptions,
-  strategySteps,
-} from "@/lib/strategy-page";
+import { getCopy } from "@/lib/cms";
+import { planFunnel } from "@/lib/strategy-page";
 import { CaseStudy } from "../case-study";
-import { type Pain, PainCards, PainLines } from "../pain-cards";
+import { PainCards, PainLines } from "../pain-cards";
 import { SectionHead } from "../section-head";
 import { Steps } from "../steps";
 import "./strategy.css";
 
 /* ---------- The problem ---------- */
 
-const pains: Pain[] = [
+const painArt: { art: ReactNode }[] = [
   {
-    who: "Founder · B2B SaaS",
-    quote: "“We spend more every quarter. Pipeline hasn’t moved.”",
-    fix: "Funnel & unit-economics audit",
     art: (
       <>
         <PainLines src="/images/strategy/spend-flat.svg" />
@@ -34,9 +27,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "Head of Growth · Mobile app",
-    quote: "“Installs are up. Retention isn’t.”",
-    fix: "Activation & retention plan",
     art: (
       <>
         <PainLines src="/images/strategy/installs-retention.svg" />
@@ -50,9 +40,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "VP Marketing · SaaS",
-    quote: "“I can’t show the board which channel actually works.”",
-    fix: "Measurement plan",
     art: (
       <div className="st-donut">
         <Image
@@ -68,9 +55,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "CMO · Software",
-    quote: "“ChatGPT recommends our competitors. Not us.”",
-    fix: "SEO + AI visibility baseline",
     art: (
       <div className="sp-serp st-answer">
         <p className="sp-label">AI answer</p>
@@ -83,18 +67,13 @@ const pains: Pain[] = [
   },
 ];
 
-export function StrategyProblems() {
+export async function StrategyProblems() {
+  const copy = (await getCopy("strategy")).problems;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead label="The problem" title="Sound" highlight="familiar?">
-          <p className="sp-side" style={{ maxWidth: 460 }}>
-            Most growth problems aren’t channel problems. They’re planning
-            problems — spend follows habit, not evidence. Each of these maps to
-            a part of your plan.
-          </p>
-        </SectionHead>
-        <PainCards pains={pains} fixLabel="Fixed in your plan" />
+        <SectionHead {...copy} sideWidth={460} />
+        <PainCards {...copy} art={painArt} />
       </div>
     </section>
   );
@@ -102,20 +81,12 @@ export function StrategyProblems() {
 
 /* ---------- What you get ---------- */
 
-export function StrategyPlan() {
+export async function StrategyPlan() {
+  const copy = (await getCopy("strategy")).plan;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="What you get"
-          title="Your growth plan,"
-          highlight="itemised."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Not a deck of ideas. A working document you run your quarter from —
-            yours to keep, whether or not we execute it.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <div className="st-plan">
           <Reveal className="st-desk">
             <div
@@ -182,10 +153,10 @@ export function StrategyPlan() {
             </div>
           </Reveal>
           <Reveal className="st-contents" delay={0.1}>
-            <h3>Inside your plan</h3>
+            <h3>{copy.listTitle}</h3>
             <ul>
-              {planContents.map((item) => (
-                <li key={item.page}>
+              {copy.items.map((item, index) => (
+                <li key={index}>
                   <span>{item.page}</span>
                   <div>
                     <b>{item.title}</b> <span>{item.text}</span>
@@ -194,8 +165,8 @@ export function StrategyPlan() {
               ))}
             </ul>
             <p>
-              <span>Delivered end of week 2</span>
-              <span>Yours to keep</span>
+              <span>{copy.delivered}</span>
+              <span>{copy.keep}</span>
             </p>
           </Reveal>
         </div>
@@ -220,24 +191,16 @@ function Meter({ label, value }: { label: string; value: number }) {
   );
 }
 
-export function StrategyMoves() {
+export async function StrategyMoves() {
+  const copy = (await getCopy("strategy")).moves;
   return (
     <section className="st-moves" id="sample-plan">
       <div className="vd-container">
         <div className="st-moves-panel">
-          <SectionHead
-            label="Sample plan"
-            title="Your first three"
-            highlight="moves, ranked."
-          >
-            <p className="sp-side" style={{ maxWidth: 420 }}>
-              Every plan ends with a ranked list of moves. The top three ship in
-              the first month.
-            </p>
-          </SectionHead>
+          <SectionHead {...copy} sideWidth={420} />
           <ol>
-            {strategyMoves.map((move, index) => (
-              <li key={move.title}>
+            {copy.items.map((move, index) => (
+              <li key={index}>
                 <Reveal
                   className={`st-move ${index === 0 ? "is-first" : ""}`}
                   delay={index * 0.08}
@@ -254,17 +217,17 @@ export function StrategyMoves() {
                   <h3>{move.title}</h3>
                   <p>{move.text}</p>
                   <dl>
-                    <Meter label="Impact" value={move.impact} />
-                    <Meter label="Effort" value={move.effort} />
+                    <Meter label={copy.impactLabel} value={move.impact} />
+                    <Meter label={copy.effortLabel} value={move.effort} />
                   </dl>
                 </Reveal>
               </li>
             ))}
           </ol>
           <div className="st-moves-foot">
-            <p className="sp-label">Sample · Your plan ranks your own moves</p>
+            <p className="sp-label">{copy.note}</p>
             <a className="vd-btn vd-btn-primary" href="#contact">
-              Get a plan like this for your product
+              {copy.button}
               <ArrowUpRight width={16} height={16} />
             </a>
           </div>
@@ -276,23 +239,13 @@ export function StrategyMoves() {
 
 /* ---------- How it works ---------- */
 
-export function StrategySteps() {
+export async function StrategySteps() {
+  const copy = (await getCopy("strategy")).steps;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead
-          label="How it works"
-          title="From audit to action,"
-          highlight="in 90 days."
-        >
-          <p className="sp-side" style={{ maxWidth: 400 }}>
-            Then month-to-month. No 12-month lock-in — if the plan isn’t earning
-            its keep, you can walk.
-          </p>
-        </SectionHead>
-        <Steps steps={strategySteps}>
-          <b>Your time:</b> about 3 hours in week 1, then 30 minutes a week.
-        </Steps>
+        <SectionHead {...copy} sideWidth={400} />
+        <Steps {...copy} />
       </div>
     </section>
   );
@@ -300,34 +253,26 @@ export function StrategySteps() {
 
 /* ---------- Your options ---------- */
 
-export function StrategyOptions() {
+export async function StrategyOptions() {
+  const copy = (await getCopy("strategy")).options;
   return (
     <section className="sp-section is-close">
       <div className="vd-container">
-        <SectionHead
-          label="Your options"
-          title="Hire, agency,"
-          highlight="or a plan that ships?"
-        >
-          <p className="sp-side" style={{ maxWidth: 470 }}>
-            Most teams weigh three routes. Here’s how they compare on what
-            matters.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={470} />
         <ul className="st-options">
-          {strategyOptions.map((option, index) => (
-            <li key={option.name}>
+          {copy.items.map((option, index) => (
+            <li key={index}>
               <Reveal
                 className={`st-option ${option.us ? "is-us" : ""}`}
                 delay={index * 0.08}
               >
                 <h3>{option.name}</h3>
                 <dl>
-                  <dt>Time to a working plan</dt>
+                  <dt>{copy.timeLabel}</dt>
                   <dd>{option.time}</dd>
-                  <dt>Who builds it</dt>
+                  <dt>{copy.whoLabel}</dt>
                   <dd>{option.who}</dd>
-                  <dt>Commitment</dt>
+                  <dt>{copy.commitmentLabel}</dt>
                   <dd>{option.commitment}</dd>
                 </dl>
               </Reveal>
@@ -341,29 +286,22 @@ export function StrategyOptions() {
 
 /* ---------- Proof ---------- */
 
-export function StrategyProof() {
+export async function StrategyProof() {
+  const copy = (await getCopy("strategy")).proof;
   return (
     <CaseStudy
-      title="Plans that turned"
-      highlight="into pipeline."
-      kind="Software · Enterprise"
-      tags={["Paid ads", "CRO", "Automation"]}
+      {...copy}
       tagsOnTop
       stageClass="st-stage"
       stage={
         <Image
-          src="/images/strategy/dashboard.webp"
-          alt="Reporting dashboard with revenue, transactions and customer charts"
+          src={copy.image}
+          alt={copy.imageAlt}
           width={1680}
           height={935}
           sizes="(max-width: 1000px) 85vw, 560px"
         />
       }
-      value="$1.8M"
-      result="qualified pipeline"
-      text="A predictable demo pipeline built on LinkedIn and search, with one dashboard the board actually reads."
-      role="Who runs your audit"
-      note="Reviews every strategy engagement."
     />
   );
 }

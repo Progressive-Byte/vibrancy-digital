@@ -1,6 +1,9 @@
+import { getSite } from "@/lib/cms";
 import { siteConfig } from "@/lib/site";
 
-export function JsonLd() {
+export async function JsonLd() {
+  const { contact, socials } = await getSite();
+  const profiles = Object.values(socials).filter(Boolean);
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -10,6 +13,8 @@ export function JsonLd() {
         name: siteConfig.name,
         url: siteConfig.url,
         description: siteConfig.description,
+        email: contact.email,
+        ...(profiles.length > 0 && { sameAs: profiles }),
       },
       {
         "@type": "WebSite",

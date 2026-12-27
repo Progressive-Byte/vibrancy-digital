@@ -1,6 +1,4 @@
-import { services } from "./services";
-
-export const serviceOptions = [
+export const serviceOptions = (services: { name: string }[]) => [
   ...services.map((service) => service.name),
   "Not sure yet",
 ];
@@ -46,7 +44,10 @@ export function readContact(formData: FormData): ContactValues {
 }
 
 /** What the "free audit" forms pass along: /contact?website=…&service=… */
-export function contactFromParams(params: URLSearchParams): ContactValues {
+export function contactFromParams(
+  params: URLSearchParams,
+  services: string[],
+): ContactValues {
   const website = (params.get("website") ?? "")
     .trim()
     .slice(0, contactLimits.website);
@@ -55,7 +56,7 @@ export function contactFromParams(params: URLSearchParams): ContactValues {
   return {
     ...emptyContact,
     website,
-    service: serviceOptions.includes(service) ? service : "",
+    service: services.includes(service) ? service : "",
     message: website
       ? `I’d like a free audit of my ${isApp ? "app" : "website"}.`
       : "",
@@ -63,7 +64,10 @@ export function contactFromParams(params: URLSearchParams): ContactValues {
 }
 
 /** Runs in the browser for instant feedback and again on the server. */
-export function validateContact(values: ContactValues): ContactErrors {
+export function validateContact(
+  values: ContactValues,
+  services: string[],
+): ContactErrors {
   const errors: ContactErrors = {};
   for (const key of keys) {
     if (values[key].length > contactLimits[key]) {
@@ -78,7 +82,7 @@ export function validateContact(values: ContactValues): ContactErrors {
   }
   if (!values.service) {
     errors.service = "Please choose a service, or “Not sure yet”.";
-  } else if (!serviceOptions.includes(values.service)) {
+  } else if (!services.includes(values.service)) {
     errors.service = "Please choose one of the listed services.";
   }
   return errors;

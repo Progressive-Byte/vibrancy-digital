@@ -3,9 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "@/components/landing/icons";
 import { Reveal } from "@/components/landing/reveal";
+import { getCopy } from "@/lib/cms";
 import { SectionHead } from "./section-head";
 
-export function CaseStudy({
+export async function CaseStudy({
   title,
   highlight,
   kind,
@@ -34,12 +35,13 @@ export function CaseStudy({
   role: string;
   note: string;
 }) {
+  const { proof } = await getCopy("shared");
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead label="Proof" title={title} highlight={highlight}>
+        <SectionHead label={proof.label} title={title} highlight={highlight}>
           <Link className="vd-btn sp-btn-white sp-btn-small" href="/#work">
-            View all case studies <ArrowRight width={16} height={16} />
+            {proof.allButton} <ArrowRight width={16} height={16} />
           </Link>
         </SectionHead>
         <Reveal className="sp-case">
@@ -58,13 +60,18 @@ export function CaseStudy({
             <h3>{result}</h3>
             <p>{text}</p>
             <Link href="/#work">
-              Read the case study <ArrowRight width={16} height={16} />
+              {proof.readButton} <ArrowRight width={16} height={16} />
             </Link>
             <div className="sp-reviewer">
-              <Image src="/images/team/arif.webp" alt="" width={104} height={104} />
+              <Image
+                src={proof.reviewerPhoto}
+                alt=""
+                width={104}
+                height={104}
+              />
               <div>
                 <p className="sp-label">{role}</p>
-                <b>Arif Rahman · Founder &amp; CEO</b>
+                <b>{proof.reviewer}</b>
                 <span>{note}</span>
               </div>
             </div>

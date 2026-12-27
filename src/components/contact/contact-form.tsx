@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { type ContactState, sendContact } from "@/app/contact/actions";
+import { type ContactState, sendContact } from "@/app/(site)/contact/actions";
 import { ArrowRight, CheckIcon } from "@/components/landing/icons";
 import {
   type ContactErrors,
@@ -19,29 +19,39 @@ import {
   contactLimits,
   emptyContact,
   readContact,
-  serviceOptions,
   validateContact,
 } from "@/lib/contact-form";
-import { siteConfig } from "@/lib/site";
+import type { Copies } from "@/lib/copy";
+
+type Shared = {
+  /** Shown when the message could not be sent. */
+  email: string;
+  copy: Copies["contact"]["form"];
+  services: string[];
+};
 
 /** Picks up what the visitor already typed in a "free audit" form. */
-export function PrefilledContactForm() {
+export function PrefilledContactForm(shared: Shared) {
   const params = useSearchParams();
   return (
-    <ContactForm key={params.toString()} initial={contactFromParams(params)} />
+    <ContactForm
+      key={params.toString()}
+      {...shared}
+      initial={contactFromParams(params, shared.services)}
+    />
   );
 }
 
 export function ContactForm({
   initial = emptyContact,
-}: {
-  initial?: ContactValues;
-}) {
+  ...shared
+}: Shared & { initial?: ContactValues }) {
   const [round, setRound] = useState(0);
   // A new key starts a fresh form after a message has been sent.
   return (
     <FormCard
       key={round}
+      {...shared}
       initial={round === 0 ? initial : emptyContact}
       onReset={() => setRound((n) => n + 1)}
     />
@@ -49,12 +59,12 @@ export function ContactForm({
 }
 
 function FormCard({
+  email,
+  copy,
+  services,
   initial,
   onReset,
-}: {
-  initial: ContactValues;
-  onReset: () => void;
-}) {
+}: Shared & { initial: ContactValues; onReset: () => void }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(
     sendContact,
     { status: "idle", values: initial, errors: {} },
@@ -88,7 +98,10 @@ function FormCard({
       event.preventDefault();
       return;
     }
-    const found = validateContact(readContact(new FormData(event.currentTarget)));
+    const found = validateContact(
+      readContact(new FormData(event.currentTarget)),
+      services,
+    );
     const first = Object.keys(found)[0];
     if (!first) {
       setClientErrors(null);
@@ -125,13 +138,10 @@ function FormCard({
         <span className="cf-sent-icon">
           <CheckIcon width={22} height={22} />
         </span>
-        <h2>Message sent</h2>
-        <p>
-          Thanks for reaching out. A senior strategist will reply within one
-          working day.
-        </p>
+        <h2>{copy.sentTitle}</h2>
+        <p>{copy.sentText}</p>
         <button type="button" className="cf-again" onClick={onReset}>
-          Send another message
+          {copy.again}
         </button>
       </div>
     );
@@ -150,40 +160,36 @@ function FormCard({
       noValidate
       aria-labelledby="contact-form-title"
     >
-      <h2 id="contact-form-title">Send us a message</h2>
+      <h2 id="contact-form-title">{copy.title}</h2>
 
       <div className="cf-row">
-        <Field name="name" label="Your name" error={errors.name}>
+        <Field name="name" label={copy.name} error={errors.name}>
           <input
             {...field("name")}
             type="text"
             autoComplete="name"
-            placeholder="Sam Taylor"
+            placeholder={copy.namePlaceholder}
             required
           />
         </Field>
-        <Field name="email" label="Work email" error={errors.email}>
+        <Field name="email" label={copy.email} error={errors.email}>
           <input
             {...field("email")}
             type="email"
             autoComplete="email"
-            placeholder="sam@yourproduct.com"
+            placeholder={copy.emailPlaceholder}
             required
           />
         </Field>
       </div>
 
-      <Field
-        name="service"
-        label="What do you need help with?"
-        error={errors.service}
-      >
+      <Field name="service" label={copy.service} error={errors.service}>
         {/* React resets a select to its first render, so remount it instead. */}
         <select key={state.values.service} {...serviceField} required>
           <option value="" disabled>
-            Choose a service
+            {copy.servicePlaceholder}
           </option>
-          {serviceOptions.map((option) => (
+          {services.map((option) => (
             <option key={option}>{option}</option>
           ))}
         </select>
@@ -191,14 +197,11 @@ function FormCard({
 
       <Field
         name="message"
-        label="Anything else?"
-        hint="(optional)"
+        label={copy.message}
+        hint={copy.messageHint}
         error={errors.message}
       >
-        <textarea
-          {...field("message")}
-          placeholder="Tell us about your product and goals…"
-        />
+        <textarea {...field("message")} placeholder={copy.messagePlaceholder} />
       </Field>
 
       <button
@@ -216,24 +219,24 @@ function FormCard({
           unoptimized
         />
         <span>
-          <b>Add your website and budget</b> · optional, helps us prepare
+          <b>{copy.more}</b> · {copy.moreHint}
         </span>
       </button>
       <div id="contact-extras" className="cf-row" hidden={!extras}>
-        <Field name="website" label="Website" error={errors.website}>
+        <Field name="website" label={copy.website} error={errors.website}>
           <input
             {...field("website")}
             type="text"
             inputMode="url"
             autoComplete="url"
-            placeholder="yourproduct.com"
+            placeholder={copy.websitePlaceholder}
           />
         </Field>
-        <Field name="budget" label="Monthly budget" error={errors.budget}>
+        <Field name="budget" label={copy.budget} error={errors.budget}>
           <input
             {...field("budget")}
             type="text"
-            placeholder="Any currency"
+            placeholder={copy.budgetPlaceholder}
           />
         </Field>
       </div>
@@ -251,24 +254,20 @@ function FormCard({
 
       {state.status === "failed" && !pending && (
         <div className="cf-failed" ref={statusRef} tabIndex={-1} role="alert">
-          Your message was not sent. Please try again, or email us at{" "}
-          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+          {copy.failed} <a href={`mailto:${email}`}>{email}</a>.
         </div>
       )}
 
       <button type="submit" className="cf-submit" aria-disabled={pending}>
         {pending ? (
-          "Sending…"
+          copy.sending
         ) : (
           <>
-            Send message <ArrowRight width={18} height={18} />
+            {copy.button} <ArrowRight width={18} height={18} />
           </>
         )}
       </button>
-      <p className="cf-note">
-        Takes about a minute. We reply within one working day and never share
-        your details.
-      </p>
+      <p className="cf-note">{copy.note}</p>
     </form>
   );
 }

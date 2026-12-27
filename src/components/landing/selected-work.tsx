@@ -1,53 +1,65 @@
 import Image from "next/image";
-import { workProjects } from "@/lib/content";
+import Link from "next/link";
+import { getCopy, getSite } from "@/lib/cms";
 import { ArrowRight } from "./icons";
 import { Reveal } from "./reveal";
 import "./work-ai-results.css";
 
-export function SelectedWork() {
+/** The four places in the grid, named after the projects they were made for. */
+const places = ["northwind", "lumen", "kora", "greenroom"];
+
+export async function SelectedWork() {
+  const [{ work }, { work: copy }] = await Promise.all([
+    getSite(),
+    getCopy("home"),
+  ]);
+  if (work.length === 0) return null;
   return (
     <section className="work" id="work">
       <div className="vd-container">
         <div className="work-head">
           <div>
             <Reveal>
-              <p className="vd-eyebrow">(03) SELECTED WORK</p>
+              <p className="vd-eyebrow">{copy.label}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="vd-h2 work-title">
-                Successful projects,
+                {copy.title}
                 <br />
-                <span className="vd-grad">real business outcomes.</span>
+                <span className="vd-grad">{copy.highlight}</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.15}>
-            <a className="work-all" href="#contact">
-              Browse all projects
+            <Link
+              className="work-all"
+              href={work.some((item) => item.href) ? "/work" : "#contact"}
+            >
+              {copy.button}
               <ArrowRight width={15} height={15} />
-            </a>
+            </Link>
           </Reveal>
         </div>
 
         <div className="work-grid">
-          {workProjects.map((project, index) => (
+          {work.slice(0, places.length).map((project, index) => (
             <Reveal
               key={project.name}
               delay={index * 0.07}
-              className={`work-cell work-${project.visual}`}
+              className={`work-cell work-${places[index]}`}
             >
-              <a
+              <Link
                 className="work-card"
-                href="#contact"
+                href={project.href ?? "#contact"}
                 aria-label={`${project.name} — ${project.result}`}
               >
                 <div className="work-visual" aria-hidden="true">
                   <Image
-                    src={`/images/work/${project.visual}.webp`}
+                    src={project.cover}
                     alt=""
                     fill
                     sizes={
-                      project.visual === "greenroom"
+                      places[index] === "greenroom"
                         ? "(max-width: 900px) 170vw, 940px"
                         : "(max-width: 900px) 150vw, 800px"
                     }
@@ -66,7 +78,7 @@ export function SelectedWork() {
                   </div>
                   <span className="work-result">{project.result}</span>
                 </div>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>

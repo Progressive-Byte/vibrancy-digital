@@ -1,19 +1,21 @@
 import Link from "next/link";
 import { ArrowUpRight, BrandMark } from "@/components/landing/icons";
 import { Reveal } from "@/components/landing/reveal";
-import { footerCompany } from "@/lib/content";
-import { serviceHref, services } from "@/lib/services";
-import { siteConfig } from "@/lib/site";
+import { serviceHref } from "@/lib/services";
+import { getCopy, getSite } from "@/lib/cms";
 import "./footer.css";
 
 const socials = [
-  { label: "in", name: "LinkedIn" },
-  { label: "X", name: "X" },
-  { label: "IG", name: "Instagram" },
-  { label: "Be", name: "Behance" },
-];
+  { label: "in", name: "LinkedIn", key: "linkedin" },
+  { label: "X", name: "X", key: "x" },
+  { label: "IG", name: "Instagram", key: "instagram" },
+  { label: "Be", name: "Behance", key: "behance" },
+] as const;
 
-export function Footer() {
+export async function Footer() {
+  const [{ contact, services, socials: links }, { footer }] = await Promise.all(
+    [getSite(), getCopy("menu")],
+  );
   return (
     <footer className="ft">
       <div className="vd-container">
@@ -25,15 +27,16 @@ export function Footer() {
                 Vibrancy <b>Digital</b>
               </span>
             </div>
-            <p className="ft-desc">
-              Growth marketing for SaaS, apps and software companies that want
-              to be impossible to ignore.
-            </p>
+            <p className="ft-desc">{footer.text}</p>
             <div className="ft-socials">
               {socials.map((social) => (
                 <a
                   key={social.label}
-                  href="#top"
+                  href={links[social.key] || "#top"}
+                  {...(links[social.key] && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
                   aria-label={social.name}
                   className="ft-social"
                 >
@@ -44,7 +47,7 @@ export function Footer() {
           </Reveal>
 
           <Reveal className="ft-col" delay={0.06}>
-            <p className="ft-col-title">SERVICES</p>
+            <p className="ft-col-title">{footer.servicesTitle}</p>
             <ul>
               {services.map((service) => (
                 <li key={service.name}>
@@ -55,10 +58,10 @@ export function Footer() {
           </Reveal>
 
           <Reveal className="ft-col" delay={0.1}>
-            <p className="ft-col-title">COMPANY</p>
+            <p className="ft-col-title">{footer.companyTitle}</p>
             <ul>
-              {footerCompany.map((item) => (
-                <li key={item.label}>
+              {footer.links.map((item, index) => (
+                <li key={index}>
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
@@ -66,18 +69,16 @@ export function Footer() {
           </Reveal>
 
           <Reveal className="ft-col ft-touch" delay={0.14}>
-            <p className="ft-col-title">GET IN TOUCH</p>
+            <p className="ft-col-title">{footer.touchTitle}</p>
             <ul>
               <li>
-                <a href={`mailto:${siteConfig.email}`}>
-                  {siteConfig.email}
-                </a>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </li>
-              <li>+880 1XXX-XXXXXX</li>
-              <li>Dhaka, Bangladesh</li>
+              <li>{contact.phone}</li>
+              <li>{contact.address}</li>
             </ul>
             <Link className="ft-call" href="/contact">
-              Book a strategy call
+              {footer.call}
               <span>
                 <ArrowUpRight width={13} height={13} />
               </span>
@@ -93,11 +94,13 @@ export function Footer() {
 
       <div className="vd-container">
         <div className="ft-bottom">
-          <p>© 2026 Vibrancy Digital. All rights reserved.</p>
+          <p>{footer.copyright}</p>
           <div className="ft-legal">
-            <a href="#top">Privacy policy</a>
-            <a href="#top">Terms</a>
-            <a href="#top">Cookies</a>
+            {footer.legal.map((item, index) => (
+              <Link key={index} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

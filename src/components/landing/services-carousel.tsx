@@ -5,7 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { useCallback, useRef, useState } from "react";
-import { services, type Service } from "@/lib/services";
+import type { Copies } from "@/lib/copy";
+import type { Service } from "@/lib/services";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { ArrowRight, CheckIcon, ChevronLeft, ChevronRight } from "./icons";
 import { Reveal } from "./reveal";
@@ -33,18 +34,53 @@ function poseFor(offset: number, mobile: boolean): Pose {
   if (mobile) {
     return offset === 0
       ? { x: 0, y: 0, rotate: 0, opacity: 1, zIndex: 10, variant: "active" }
-      : { x: offset * 40, y: 40, rotate: 0, opacity: 0, zIndex: 1, variant: "hidden" };
+      : {
+          x: offset * 40,
+          y: 40,
+          rotate: 0,
+          opacity: 0,
+          zIndex: 1,
+          variant: "hidden",
+        };
   }
   if (offset === 0)
     return { x: 0, y: 0, rotate: 0, opacity: 1, zIndex: 10, variant: "active" };
   if (offset === -1)
-    return { x: -416, y: 30, rotate: -7, opacity: 0.95, zIndex: 5, variant: "near" };
+    return {
+      x: -416,
+      y: 30,
+      rotate: -7,
+      opacity: 0.95,
+      zIndex: 5,
+      variant: "near",
+    };
   if (offset === 1)
-    return { x: 416, y: 30, rotate: 7, opacity: 0.95, zIndex: 5, variant: "near" };
+    return {
+      x: 416,
+      y: 30,
+      rotate: 7,
+      opacity: 0.95,
+      zIndex: 5,
+      variant: "near",
+    };
   if (offset === -2)
-    return { x: -600, y: 64, rotate: -15, opacity: 0.85, zIndex: 3, variant: "far" };
+    return {
+      x: -600,
+      y: 64,
+      rotate: -15,
+      opacity: 0.85,
+      zIndex: 3,
+      variant: "far",
+    };
   if (offset === 2)
-    return { x: 600, y: 64, rotate: 15, opacity: 0.85, zIndex: 3, variant: "far" };
+    return {
+      x: 600,
+      y: 64,
+      rotate: 15,
+      opacity: 0.85,
+      zIndex: 3,
+      variant: "far",
+    };
   return {
     x: offset < 0 ? -960 : 960,
     y: 120,
@@ -55,7 +91,15 @@ function poseFor(offset: number, mobile: boolean): Pose {
   };
 }
 
-export function ServicesCarousel() {
+type Copy = Copies["home"]["services"];
+
+export function ServicesCarousel({
+  services,
+  copy,
+}: {
+  services: Service[];
+  copy: Copy;
+}) {
   const [active, setActive] = useState(1);
   const mobile = useMediaQuery("(max-width: 900px)");
   const reduce = useReducedMotion();
@@ -100,30 +144,24 @@ export function ServicesCarousel() {
     }
   }
 
-  const transition = reduce
-    ? { duration: 0 }
-    : { duration: 0.72, ease: EASE };
+  const transition = reduce ? { duration: 0 } : { duration: 0.72, ease: EASE };
 
   return (
     <section className="svc" id="services">
       <div className="vd-container">
         <div className="svc-head">
           <Reveal>
-            <p className="vd-eyebrow">(02) SERVICES</p>
+            <p className="vd-eyebrow">{copy.label}</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="vd-h2">
-              Seven ways we grow
+              {copy.title}
               <br />
-              <span className="vd-grad">your product.</span>
+              <span className="vd-grad">{copy.highlight}</span>
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
-            <p className="vd-body svc-sub">
-              Pick a service to see what&rsquo;s included — or run the full
-              engine. Every engagement starts with strategy and ends with
-              numbers you can take to your board.
-            </p>
+            <p className="vd-body svc-sub">{copy.side}</p>
           </Reveal>
         </div>
       </div>
@@ -191,7 +229,7 @@ export function ServicesCarousel() {
                 />
 
                 {isActive ? (
-                  <FocusContent service={service} />
+                  <FocusContent service={service} copy={copy} />
                 ) : (
                   <CompactContent service={service} />
                 )}
@@ -252,25 +290,21 @@ export function ServicesCarousel() {
             ))}
           </div>
         </div>
-        <p className="svc-hint">
-          Drag, swipe or use the arrows to explore all seven services
-        </p>
+        <p className="svc-hint">{copy.hint}</p>
       </div>
     </section>
   );
 }
 
-function FocusContent({ service }: { service: Service }) {
+function FocusContent({ service, copy }: { service: Service; copy: Copy }) {
   return (
     <div className="svc-focus">
-      <span className="svc-label">
-        SERVICE {service.num} / 07
-      </span>
+      <span className="svc-label">SERVICE {service.num} / 07</span>
       <h3 className="svc-name">{service.name}</h3>
       <p className="svc-outcome">{service.outcome}</p>
       <p className="svc-desc">{service.description}</p>
 
-      <p className="svc-included-label">WHAT&rsquo;S INCLUDED</p>
+      <p className="svc-included-label">{copy.includedLabel}</p>
       <ul className="svc-checks">
         {service.included.map((item) => (
           <li key={item}>
@@ -291,7 +325,7 @@ function FocusContent({ service }: { service: Service }) {
           </span>
         </div>
         <Link className="svc-explore" href={service.href ?? "/contact"}>
-          Explore this service
+          {copy.button}
           <span className="svc-explore-arrow">
             <ArrowRight width={14} height={14} />
           </span>

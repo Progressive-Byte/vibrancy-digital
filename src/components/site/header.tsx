@@ -3,14 +3,28 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/landing/icons";
-import { navLinks } from "@/lib/content";
+import type { Copies } from "@/lib/copy";
 import { ThemeToggle } from "./theme-toggle";
 import "./header.css";
 
-export function SiteHeader() {
-  const pathname = usePathname();
+type Menu = Copies["menu"]["menu"];
+
+/** The address of a new article is only known once someone opens it. */
+export function SiteHeader({ menu }: { menu: Menu }) {
+  return (
+    <Suspense fallback={<Header menu={menu} pathname="" />}>
+      <CurrentHeader menu={menu} />
+    </Suspense>
+  );
+}
+
+function CurrentHeader({ menu }: { menu: Menu }) {
+  return <Header menu={menu} pathname={usePathname()} />;
+}
+
+function Header({ menu, pathname }: { menu: Menu; pathname: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -19,7 +33,9 @@ export function SiteHeader() {
     if (href === pathname) return "page" as const;
     // Service pages sit under the "Services" link.
     if (href === "/#services" && pathname.startsWith("/services/")) {
-      return navLinks.some((link) => link.href === pathname) ? undefined : true;
+      return menu.links.some((link) => link.href === pathname)
+        ? undefined
+        : true;
     }
     return undefined;
   }
@@ -56,9 +72,9 @@ export function SiteHeader() {
             Vibrancy Digital
           </Link>
           <nav className="vh-links" aria-label="Primary">
-            {navLinks.map((link) => (
+            {menu.links.map((link, index) => (
               <Link
-                key={link.href}
+                key={index}
                 href={link.href}
                 aria-current={current(link.href)}
               >
@@ -73,10 +89,10 @@ export function SiteHeader() {
               href="/contact"
               aria-current={current("/contact")}
             >
-              Contact
+              {menu.contact}
             </Link>
             <Link className="vh-book" href="/contact">
-              Book a call
+              {menu.book}
             </Link>
             <button
               ref={menuBtnRef}
@@ -106,9 +122,9 @@ export function SiteHeader() {
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
-                {navLinks.map((link) => (
+                {menu.links.map((link, index) => (
                   <Link
-                    key={link.href}
+                    key={index}
                     href={link.href}
                     aria-current={current(link.href)}
                     onClick={close}
@@ -121,10 +137,10 @@ export function SiteHeader() {
                   aria-current={current("/contact")}
                   onClick={close}
                 >
-                  Contact
+                  {menu.contact}
                 </Link>
                 <Link className="vh-book" href="/contact" onClick={close}>
-                  Book a call
+                  {menu.book}
                 </Link>
               </motion.nav>
             )}

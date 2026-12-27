@@ -1,24 +1,16 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/landing/reveal";
-import {
-  seoIncluded,
-  seoPriorities,
-  seoReportMonths,
-  seoReportStats,
-  seoTimeline,
-} from "@/lib/seo-page";
+import { getCopy } from "@/lib/cms";
 import { CaseStudy } from "../case-study";
-import { type Pain, PainCards, PainLines } from "../pain-cards";
+import { PainCards, PainLines } from "../pain-cards";
 import { SectionHead } from "../section-head";
 import "./seo.css";
 
 /* ---------- The problem ---------- */
 
-const pains: Pain[] = [
+const painArt: { art: ReactNode }[] = [
   {
-    who: "Head of Growth · B2B SaaS",
-    quote: "“Traffic is up. Sign-ups are flat.”",
-    fix: "Intent-led keyword map",
     art: (
       <>
         <PainLines src="/images/seo/traffic-flat.svg" />
@@ -32,9 +24,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "Founder · SaaS",
-    quote: "“Competitors own every ‘alternatives’ search.”",
-    fix: "Comparison & alternatives pages",
     art: (
       <div className="sp-serp">
         <span className="sp-query">acme alternatives</span>
@@ -46,9 +35,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "VP Marketing · Software",
-    quote: "“AI Overviews are eating our clicks.”",
-    fix: "AI visibility (GEO)",
     art: (
       <div className="sp-serp">
         <div className="sp-overview">
@@ -65,9 +51,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "CMO · SaaS",
-    quote: "“We’re rebuilding our site next quarter.”",
-    fix: "Migration plan, built in-house",
     art: (
       <>
         <PainLines src="/images/seo/relaunch-drop.svg" />
@@ -82,17 +65,13 @@ const pains: Pain[] = [
   },
 ];
 
-export function SeoProblems() {
+export async function SeoProblems() {
+  const copy = (await getCopy("seo")).problems;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead label="The problem" title="Sound" highlight="familiar?">
-          <p className="sp-side" style={{ maxWidth: 460 }}>
-            Most SEO problems aren’t ranking problems. They’re the wrong pages
-            being ranked — or fixes that never ship.
-          </p>
-        </SectionHead>
-        <PainCards pains={pains} fixLabel="We fix it with" />
+        <SectionHead {...copy} sideWidth={460} />
+        <PainCards {...copy} art={painArt} />
       </div>
     </section>
   );
@@ -100,7 +79,8 @@ export function SeoProblems() {
 
 /* ---------- How we decide ---------- */
 
-export function SeoDecide() {
+export async function SeoDecide() {
+  const copy = (await getCopy("seo")).decide;
   return (
     <section className="seo-decide" id="prioritise">
       <div className="vd-container">
@@ -113,32 +93,23 @@ export function SeoDecide() {
             height={700}
             unoptimized
           />
-          <SectionHead
-            label="How we decide"
-            title="Every page earns"
-            highlight="its place."
-          >
-            <p className="sp-side" style={{ maxWidth: 380 }}>
-              We score every page and fix by buyer intent, the gap to rivals and
-              the effort to ship. The top of the list ships first.
-            </p>
-          </SectionHead>
+          <SectionHead {...copy} sideWidth={380} />
 
           <div className="seo-decide-grid">
             <Reveal className="seo-board">
               <div className="seo-board-head">
-                <p className="sp-label">This month’s top 3</p>
-                <span>Score = intent × gap ÷ effort</span>
+                <p className="sp-label">{copy.boardTitle}</p>
+                <span>{copy.formula}</span>
               </div>
               <ol>
-                {seoPriorities.map((item, index) => (
-                  <li key={item.title} className={item.first ? "is-first" : ""}>
+                {copy.items.map((item, index) => (
+                  <li key={index} className={item.first ? "is-first" : ""}>
                     <span className="seo-rank" aria-hidden="true">
                       {index + 1}
                     </span>
                     <span className="seo-task">
                       {item.title}
-                      {item.first && <em>Ships first</em>}
+                      {item.first && <em>{copy.firstTag}</em>}
                     </span>
                     <span className="seo-bar" aria-hidden="true">
                       <i style={{ width: `${item.score}%` }} />
@@ -151,8 +122,7 @@ export function SeoDecide() {
                 ))}
               </ol>
               <p className="seo-skipped">
-                <b>Skipped</b> “What is project management?” — big traffic, low
-                intent · 19
+                <b>{copy.skippedLabel}</b> {copy.skipped}
               </p>
             </Reveal>
 
@@ -167,22 +137,20 @@ export function SeoDecide() {
               />
               <div className="seo-ticket">
                 <div className="seo-ticket-head">
-                  <span>SEO-112</span>
-                  <span className="seo-status">In progress</span>
+                  <span>{copy.ticket.number}</span>
+                  <span className="seo-status">{copy.ticket.status}</span>
                 </div>
-                <h3>Add a comparison table and schema to /vs/rival</h3>
-                <p className="seo-dev">Built by our devs · 2 days</p>
-                <p className="seo-progress-label">2 of 3 tasks done</p>
+                <h3>{copy.ticket.title}</h3>
+                <p className="seo-dev">{copy.ticket.builtBy}</p>
+                <p className="seo-progress-label">{copy.ticket.progress}</p>
                 <div className="seo-progress" aria-hidden="true">
                   <i />
                 </div>
               </div>
-              <p className="seo-ticket-note">
-                Our developers build it — so the plan doesn’t sit in a doc.
-              </p>
+              <p className="seo-ticket-note">{copy.ticketNote}</p>
             </Reveal>
           </div>
-          <p className="sp-label seo-worked">Worked example</p>
+          <p className="sp-label seo-worked">{copy.note}</p>
         </div>
       </div>
     </section>
@@ -191,26 +159,16 @@ export function SeoDecide() {
 
 /* ---------- What’s included ---------- */
 
-export function SeoIncluded() {
+export async function SeoIncluded() {
+  const copy = (await getCopy("seo")).included;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="What’s included"
-          title="Everything SEO,"
-          highlight="under one roof."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Four layers, one team. Each layer makes the one above it work — and
-            our developers build the foundation themselves.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <div className="seo-roof">
-          <p className="seo-roof-label">
-            One team · each layer makes the next one work
-          </p>
+          <p className="seo-roof-label">{copy.roof}</p>
           <ol>
-            {seoIncluded.map((layer, index) => (
+            {copy.items.map((layer, index) => (
               <li key={layer.num}>
                 <Reveal className="seo-layer" delay={index * 0.06}>
                   <Image
@@ -237,38 +195,32 @@ export function SeoIncluded() {
 
 /* ---------- Reporting ---------- */
 
-const maxDemos = Math.max(...seoReportMonths.map((month) => month.demos));
-
-export function SeoReport() {
+export async function SeoReport() {
+  const copy = (await getCopy("seo")).report;
+  const { months, unit } = copy;
+  const last = months.at(-1);
+  const maxDemos = Math.max(1, ...months.map((month) => month.demos));
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="Reporting"
-          title="A report your"
-          highlight="CFO can read."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Every report opens with one sentence: what search brought in this
-            month. Then three numbers, and what we’ll do next. No vanity charts.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <Reveal className="seo-report">
           <div className="seo-report-head">
-            <p className="sp-label">October report</p>
-            <span>Sample report</span>
+            <p className="sp-label">{copy.reportTitle}</p>
+            <span>{copy.reportTag}</span>
           </div>
           <div className="seo-report-main">
             <h3>
-              Search brought in <span className="vd-grad">37 demos</span> this
-              month — up 12%, and the most in a year.
+              {copy.sentenceStart}{" "}
+              <span className="vd-grad">{copy.sentenceHighlight}</span>{" "}
+              {copy.sentenceEnd}
             </h3>
             <div
               className="seo-bars"
               role="img"
-              aria-label="Bar chart: monthly demos from search grow from 14 in November to 37 in October."
+              aria-label={`Bar chart, by month: ${months.map((month) => month.demos).join(", ")} ${unit}. Latest: ${last?.label}.`}
             >
-              {seoReportMonths.map((month, index) => (
+              {months.map((month, index) => (
                 <div key={index}>
                   {/* 26px is the month label under each bar. */}
                   <i
@@ -276,8 +228,10 @@ export function SeoReport() {
                       height: `calc((100% - 26px) * ${(month.demos / maxDemos).toFixed(3)})`,
                     }}
                   >
-                    {index === seoReportMonths.length - 1 && (
-                      <span>{month.demos} demos</span>
+                    {index === months.length - 1 && (
+                      <span>
+                        {month.demos} {unit}
+                      </span>
                     )}
                   </i>
                   <small>{month.label}</small>
@@ -287,8 +241,8 @@ export function SeoReport() {
           </div>
           <div className="seo-report-side">
             <dl>
-              {seoReportStats.map((stat) => (
-                <div key={stat.label}>
+              {copy.stats.map((stat, index) => (
+                <div key={index}>
                   <dt>{stat.label}</dt>
                   <dd>
                     {stat.value}{" "}
@@ -298,8 +252,8 @@ export function SeoReport() {
               ))}
             </dl>
             <div className="seo-next">
-              <p className="sp-label">Next month</p>
-              <p>Ship 12 integration pages and two new comparison pages.</p>
+              <p className="sp-label">{copy.nextLabel}</p>
+              <p>{copy.next}</p>
             </div>
           </div>
         </Reveal>
@@ -310,24 +264,16 @@ export function SeoReport() {
 
 /* ---------- How it starts ---------- */
 
-export function SeoTimeline() {
+export async function SeoTimeline() {
+  const copy = (await getCopy("seo")).timeline;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead
-          label="How it starts"
-          title="Honest timelines,"
-          highlight="compounding results."
-        >
-          <p className="sp-side" style={{ maxWidth: 400 }}>
-            SEO takes 3–6 months to show up in pipeline. Here’s what happens
-            while it does.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={400} />
         <Reveal className="seo-timeline">
           <div className="seo-timeline-head">
-            <p className="sp-label">Organic pipeline over time</p>
-            <p>Illustrative shape, not a forecast.</p>
+            <p className="sp-label">{copy.chartTitle}</p>
+            <p>{copy.chartNote}</p>
           </div>
           <div className="seo-curve">
             <div className="seo-curve-band" />
@@ -339,11 +285,11 @@ export function SeoTimeline() {
               unoptimized
             />
             <i className="seo-curve-now" />
-            <span className="sp-dark-tag">Pipeline usually shows up here</span>
+            <span className="sp-dark-tag">{copy.marker}</span>
           </div>
           <ol className="seo-stops">
-            {seoTimeline.map((stop) => (
-              <li key={stop.when}>
+            {copy.items.map((stop, index) => (
+              <li key={index}>
                 <p>{stop.when}</p>
                 <h3>{stop.title}</h3>
                 <p>{stop.text}</p>
@@ -352,8 +298,7 @@ export function SeoTimeline() {
           </ol>
         </Reveal>
         <p className="seo-honest">
-          <b>No guarantees:</b> nobody can promise rankings. We promise the work
-          and honest reports.
+          <b>{copy.noteLabel}</b> {copy.note}
         </p>
       </div>
     </section>
@@ -362,28 +307,21 @@ export function SeoTimeline() {
 
 /* ---------- Proof ---------- */
 
-export function SeoProof() {
+export async function SeoProof() {
+  const copy = (await getCopy("seo")).proof;
   return (
     <CaseStudy
-      title="Rankings that"
-      highlight="turned into revenue."
-      kind="E-commerce · Organic search"
-      tags={["Technical SEO", "Content", "GEO"]}
+      {...copy}
       stageClass="sp-laptop-stage"
       stage={
         <Image
-          src="/images/seo/laptop.webp"
-          alt="Online shop homepage shown on a laptop"
+          src={copy.image}
+          alt={copy.imageAlt}
           width={1554}
           height={1000}
           sizes="(max-width: 1000px) 100vw, 777px"
         />
       }
-      value="300+"
-      result="keywords moved to page one"
-      text="Crawl fixes shipped by our developers, then category pages and buyer guides built around real searches."
-      role="Who reviews your roadmap"
-      note="Signs off every SEO roadmap."
     />
   );
 }
