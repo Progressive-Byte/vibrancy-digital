@@ -1,17 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@/components/landing/icons";
-import { type ServiceTheme, serviceHref, services } from "@/lib/services";
+import { getCopy, getSite } from "@/lib/cms";
+import { type ServiceTheme, serviceHref } from "@/lib/services";
 
-export function OtherServices({ current }: { current: ServiceTheme }) {
+export async function OtherServices({ current }: { current: ServiceTheme }) {
+  const [{ services }, { other }] = await Promise.all([
+    getSite(),
+    getCopy("shared"),
+  ]);
   return (
     <nav className="sp-other" aria-labelledby="other-services">
       <div className="sp-other-head">
         <h2 className="vd-eyebrow" id="other-services">
-          Or explore another service
+          {other.title}
         </h2>
         <Link href="/#services">
-          All services <ArrowRight width={16} height={16} />
+          {other.link} <ArrowRight width={16} height={16} />
         </Link>
       </div>
       <ul>

@@ -1,38 +1,48 @@
-import { resultCases } from "@/lib/content";
+import { getCopy, getSite } from "@/lib/cms";
+import { decimalsOf } from "@/lib/decimals";
 import { AnimatedCounter } from "./animated-counter";
 import { ArrowRight } from "./icons";
 import { Reveal } from "./reveal";
 import "./work-ai-results.css";
 
-export function Results() {
+const tones = ["blue", "violet", "sky"];
+
+export async function Results() {
+  const [{ results }, { resultsHead: copy }] = await Promise.all([
+    getSite(),
+    getCopy("home"),
+  ]);
+  if (results.length === 0) return null;
   return (
     <section className="res" id="results">
       <div className="vd-container">
         <div className="res-head">
           <div>
             <Reveal>
-              <p className="vd-eyebrow">(05) RESULTS</p>
+              <p className="vd-eyebrow">{copy.label}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="vd-h2 res-title">
-                Growth you can
+                {copy.title}
                 <br />
-                <span className="vd-grad">actually measure.</span>
+                <span className="vd-grad">{copy.highlight}</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.15}>
             <a className="work-all" href="#work">
-              View all case studies
+              {copy.button}
               <ArrowRight width={15} height={15} />
             </a>
           </Reveal>
         </div>
 
         <div className="res-grid">
-          {resultCases.map((item, index) => (
+          {results.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08} className="res-cell">
-              <article className={`res-card res-tone-${item.tone}`}>
+              <article
+                className={`res-card res-tone-${tones[index % tones.length]}`}
+              >
                 <div className="res-cover">
                   <span className="res-blob res-blob-a" aria-hidden="true" />
                   <span className="res-blob res-blob-b" aria-hidden="true" />
@@ -41,18 +51,14 @@ export function Results() {
                   <div className="res-metric">
                     <div className="res-metric-value">
                       <AnimatedCounter
-                        value={item.metricValue}
-                        prefix={item.metricPrefix}
-                        suffix={item.metricSuffix}
-                        decimals={
-                          "metricDecimals" in item
-                            ? (item.metricDecimals ?? 0)
-                            : 0
-                        }
+                        value={item.value}
+                        prefix={item.prefix}
+                        suffix={item.suffix}
+                        decimals={decimalsOf(item.value)}
                         duration={1.8}
                       />
                     </div>
-                    <div className="res-metric-label">{item.metricLabel}</div>
+                    <div className="res-metric-label">{item.metric}</div>
                   </div>
                 </div>
                 <div className="res-body">

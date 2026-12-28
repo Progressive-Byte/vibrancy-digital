@@ -3,26 +3,17 @@ import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "@/components/landing/icons";
 import { Reveal } from "@/components/landing/reveal";
-import {
-  aiScores,
-  aiSteps,
-  aiWeights,
-  geoIs,
-  geoIsnt,
-} from "@/lib/ai-page";
+import { getCopy } from "@/lib/cms";
 import { Fit } from "../fit";
-import { type Pain, PainCards } from "../pain-cards";
+import { PainCards } from "../pain-cards";
 import { SectionHead } from "../section-head";
 import { Steps } from "../steps";
 import "./ai.css";
 
 /* ---------- The problem ---------- */
 
-const pains: Pain[] = [
+const painArt: { art: ReactNode }[] = [
   {
-    who: "CMO · B2B SaaS",
-    quote: "“Our CEO asked if we show up in ChatGPT. We don’t.”",
-    fix: "AI visibility audit",
     art: (
       <div className="ai-missing">
         <p>AI answer</p>
@@ -36,9 +27,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "Head of Growth · SaaS",
-    quote: "“AI recommends our rivals for our own category.”",
-    fix: "Content built to be cited",
     art: (
       <div className="ai-rivals">
         <p>
@@ -53,9 +41,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "VP Marketing · Software",
-    quote: "“ChatGPT gets our pricing and features wrong.”",
-    fix: "Answer corrections",
     art: (
       <div className="ai-wrong">
         <p>
@@ -70,9 +55,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "COO · App",
-    quote: "“Our team spends hours on research AI could do.”",
-    fix: "AI agents with approvals",
     art: (
       <div className="ai-hours">
         <Image
@@ -93,17 +75,13 @@ const pains: Pain[] = [
   },
 ];
 
-export function AiProblems() {
+export async function AiProblems() {
+  const copy = (await getCopy("ai")).problems;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead label="The problem" title="Sound" highlight="familiar?">
-          <p className="sp-side" style={{ maxWidth: 460 }}>
-            Buyers now ask AI for a shortlist before they visit your site. If
-            you’re not on it, you’re not in the deal.
-          </p>
-        </SectionHead>
-        <PainCards pains={pains} fixLabel="We fix it with" />
+        <SectionHead {...copy} sideWidth={460} />
+        <PainCards {...copy} art={painArt} />
       </div>
     </section>
   );
@@ -111,31 +89,28 @@ export function AiProblems() {
 
 /* ---------- What GEO is ---------- */
 
-export function AiGeo() {
+export async function AiGeo() {
+  const copy = (await getCopy("ai")).geo;
   return (
     <section className="sp-section is-close ai-geo">
       <div className="vd-container">
-        <SectionHead
-          label="No hype"
-          title="Clear about what"
-          highlight="GEO can do."
-        >
+        <SectionHead {...copy}>
           <div className="sp-side ai-geo-side">
-            <p>
-              GEO means getting AI tools like ChatGPT and Perplexity to name
-              your product. It builds on SEO — it doesn’t replace it.
-            </p>
+            <p>{copy.text}</p>
             <Link href="/services/seo">
-              How our SEO works <ArrowRight width={15} height={15} />
+              {copy.seoLink} <ArrowRight width={15} height={15} />
             </Link>
           </div>
         </SectionHead>
-        <Fit yesTitle="GEO is…" yes={geoIs} noTitle="GEO isn’t…" no={geoIsnt}>
-          Want to see where you stand?{" "}
-          <a href="#contact">
-            Run a free check <ArrowRight width={15} height={15} />
-          </a>
-        </Fit>
+        <Fit
+          href="#contact"
+          yesTitle={copy.yesTitle}
+          yes={copy.yes}
+          noTitle={copy.noTitle}
+          no={copy.no}
+          line={copy.line}
+          link={copy.link}
+        />
       </div>
     </section>
   );
@@ -149,16 +124,8 @@ const agentFlow = [
   { icon: <ArrowUpRight />, label: "It ships" },
 ];
 
-const offers: {
-  step: string;
-  title: string;
-  text: string;
-  art: ReactNode;
-}[] = [
+const offerArt: { art: ReactNode }[] = [
   {
-    step: "Step 1 · Start here",
-    title: "AI visibility audit",
-    text: "See how often AI names you — and your rivals — across 50 buyer questions.",
     art: (
       <div className="ai-gauge">
         <Image
@@ -186,9 +153,6 @@ const offers: {
     ),
   },
   {
-    step: "Step 2",
-    title: "Content built to be cited",
-    text: "Clear answers and sources AI tools can quote, on your site and beyond.",
     art: (
       <div className="ai-cited">
         <p className="ai-answer-label">
@@ -210,9 +174,6 @@ const offers: {
     ),
   },
   {
-    step: "Step 3 · Optional",
-    title: "AI agents & workflows",
-    text: "Agents for research and busywork, with a person approving every step.",
     art: (
       <div className="ai-agents">
         {agentFlow.map((step, index) => (
@@ -230,26 +191,18 @@ const offers: {
   },
 ];
 
-export function AiOffers() {
+export async function AiOffers() {
+  const copy = (await getCopy("ai")).offers;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="What we do"
-          title="Three ways onto"
-          highlight="the AI shortlist."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Most teams start with the audit. Then we fix what AI says about you
-            — and, if you want, put agents to work on the busywork.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <ol className="ai-offers">
-          {offers.map((offer, index) => (
-            <li key={offer.title}>
+          {copy.items.map((offer, index) => (
+            <li key={index}>
               <Reveal className="ai-offer" delay={index * 0.08}>
                 <div className="ai-offer-art" aria-hidden="true">
-                  {offer.art}
+                  {offerArt[index]?.art}
                 </div>
                 <div className="ai-offer-text">
                   <p className="sp-label">{offer.step}</p>
@@ -257,7 +210,7 @@ export function AiOffers() {
                   <p>{offer.text}</p>
                 </div>
               </Reveal>
-              {index < offers.length - 1 && (
+              {index < copy.items.length - 1 && (
                 <span className="ai-then" aria-hidden="true">
                   <ArrowRight width={17} height={17} />
                 </span>
@@ -272,7 +225,8 @@ export function AiOffers() {
 
 /* ---------- Scorecard ---------- */
 
-export function AiScorecard() {
+export async function AiScorecard() {
+  const copy = (await getCopy("ai")).scorecard;
   return (
     <section className="sp-section" id="scorecard">
       <div className="vd-container">
@@ -285,24 +239,15 @@ export function AiScorecard() {
             height={700}
             unoptimized
           />
-          <SectionHead
-            label="The scorecard"
-            title="A score with"
-            highlight="the maths shown."
-          >
-            <p className="sp-side" style={{ maxWidth: 380 }}>
-              Most AI visibility scores are made up. Ours shows every weight, so
-              you can check the maths yourself.
-            </p>
-          </SectionHead>
+          <SectionHead {...copy} sideWidth={380} />
           <div className="ai-score-grid">
             <Reveal className="ai-scores">
-              <h3 className="sp-label">Visibility score · 50 buyer questions</h3>
-              <p className="ai-gap">Rival is named almost 2× as often</p>
+              <h3 className="sp-label">{copy.chartTitle}</h3>
+              <p className="ai-gap">{copy.gap}</p>
               <ul>
-                {aiScores.map((item) => (
+                {copy.items.map((item, index) => (
                   <li
-                    key={item.name}
+                    key={index}
                     style={{ "--score": item.score } as CSSProperties}
                   >
                     <b>{item.score}</b>
@@ -313,20 +258,20 @@ export function AiScorecard() {
               </ul>
             </Reveal>
             <Reveal className="ai-method" delay={0.1}>
-              <h3 className="sp-label">How the score works</h3>
-              <p>Four things, weighted. Same method every month.</p>
+              <h3 className="sp-label">{copy.methodTitle}</h3>
+              <p>{copy.method}</p>
               <div aria-hidden="true">
-                {aiWeights.map((part) => (
+                {copy.weights.map((part, index) => (
                   <i
-                    key={part.name}
+                    key={index}
                     style={{ flexGrow: part.weight, background: part.color }}
                   />
                 ))}
               </div>
               <ul>
-                {aiWeights.map((part) => (
+                {copy.weights.map((part, index) => (
                   <li
-                    key={part.name}
+                    key={index}
                     style={{ "--dot": part.color } as CSSProperties}
                   >
                     <b>{part.weight}%</b>
@@ -336,7 +281,7 @@ export function AiScorecard() {
               </ul>
             </Reveal>
           </div>
-          <p className="sp-label">Sample scorecard</p>
+          <p className="sp-label">{copy.note}</p>
         </div>
       </div>
     </section>
@@ -345,24 +290,13 @@ export function AiScorecard() {
 
 /* ---------- First 90 days ---------- */
 
-export function AiStart() {
+export async function AiStart() {
+  const copy = (await getCopy("ai")).start;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead
-          label="First 90 days"
-          title="Honest about what"
-          highlight="AI search can do."
-        >
-          <p className="sp-side" style={{ maxWidth: 400 }}>
-            Answers change between sessions and tools, so we track trends over
-            many questions — not one lucky screenshot.
-          </p>
-        </SectionHead>
-        <Steps steps={aiSteps}>
-          <b>No guarantees:</b> nobody controls what an AI says. We show the
-          method and the trend.
-        </Steps>
+        <SectionHead {...copy} sideWidth={400} />
+        <Steps {...copy} />
       </div>
     </section>
   );
@@ -370,38 +304,53 @@ export function AiStart() {
 
 /* ---------- Proof ---------- */
 
-export function AiProof() {
+function Ring({ percent, strong }: { percent: number; strong?: boolean }) {
+  const circle = { cx: 62, cy: 62, r: 50, strokeWidth: 12, stroke: "#fff" };
+  return (
+    <svg width={124} height={124} viewBox="0 0 124 124" fill="none">
+      <circle {...circle} strokeOpacity={strong ? 0.2 : 0.14} />
+      <circle
+        {...circle}
+        strokeOpacity={strong ? 1 : 0.6}
+        strokeLinecap="round"
+        pathLength={100}
+        strokeDasharray={`${percent} 100`}
+        transform="rotate(-90 62 62)"
+      />
+    </svg>
+  );
+}
+
+export async function AiProof() {
+  const [{ proof: copy }, { proof }] = await Promise.all([
+    getCopy("ai"),
+    getCopy("shared"),
+  ]);
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
         <SectionHead
-          label="Proof"
-          title="From missing"
-          highlight="to mentioned."
+          label={proof.label}
+          title={copy.title}
+          highlight={copy.highlight}
         >
           <Link className="vd-btn sp-btn-white sp-btn-small" href="/#work">
-            View all case studies <ArrowRight width={16} height={16} />
+            {proof.allButton} <ArrowRight width={16} height={16} />
           </Link>
         </SectionHead>
         <Reveal className="sp-case ai-case">
           <div className="sp-case-stage ai-case-stage">
-            <p className="sp-label">B2B SaaS · AI search</p>
+            <p className="sp-label">{copy.kind}</p>
             <p className="ai-case-value">
-              8% <span className="sr-only">to</span>
-              <ArrowRight /> 41%
+              {copy.before}% <span className="sr-only">to</span>
+              <ArrowRight /> {copy.after}%
             </p>
-            <p>AI share of voice</p>
+            <p>{copy.metric}</p>
             <div className="ai-rings" aria-hidden="true">
               <p>
-                <Image
-                  src="/images/ai/ring1.svg"
-                  alt=""
-                  width={124}
-                  height={124}
-                  unoptimized
-                />
-                <b>8%</b>
-                Day 1
+                <Ring percent={copy.before} />
+                <b>{copy.before}%</b>
+                {copy.beforeLabel}
               </p>
               <Image
                 src="/images/ai/arrow.svg"
@@ -411,44 +360,38 @@ export function AiProof() {
                 unoptimized
               />
               <p>
-                <Image
-                  src="/images/ai/ring90.svg"
-                  alt=""
-                  width={124}
-                  height={124}
-                  unoptimized
-                />
-                <b>41%</b>
-                Day 90
+                <Ring percent={copy.after} strong />
+                <b>{copy.after}%</b>
+                {copy.afterLabel}
               </p>
             </div>
           </div>
           <div className="sp-case-text">
-            <p className="sp-label">Case study</p>
-            <h3>Share of AI answers naming the client, over 90 days.</h3>
-            <h4 className="sp-label">What we did</h4>
+            <p className="sp-label">{copy.caseLabel}</p>
+            <h3>{copy.result}</h3>
+            <h4 className="sp-label">{copy.doneTitle}</h4>
             <ul>
-              <li>GEO</li>
-              <li>Content</li>
-              <li>Digital PR</li>
+              {copy.done.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
             <Link href="/#work">
-              Read the case study <ArrowRight width={16} height={16} />
+              {proof.readButton} <ArrowRight width={16} height={16} />
             </Link>
             <div className="sp-reviewer">
               <Image
-                src="/images/team/arif.webp"
+                src={proof.reviewerPhoto}
                 alt=""
                 width={104}
                 height={104}
               />
               <div>
-                <p className="sp-label">Who reviews your scorecard</p>
-                <b>Arif Rahman · Founder &amp; CEO</b>
-                <span>Reviews every AI visibility report before it goes out.</span>
+                <p className="sp-label">{copy.role}</p>
+                <b>{proof.reviewer}</b>
+                <span>{copy.note}</span>
               </div>
               <Link href="/contact">
-                Book 20 min <ArrowRight width={15} height={15} />
+                {copy.bookButton} <ArrowRight width={15} height={15} />
               </Link>
             </div>
           </div>

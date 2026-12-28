@@ -1,24 +1,23 @@
-import { partners, ratings, techLogos } from "@/lib/content";
+import { getCopy } from "@/lib/cms";
 import Image from "next/image";
 import { CheckIcon } from "./icons";
 import { Reveal } from "./reveal";
 import "./later-sections.css";
 
-export function PartnerBadges() {
+export async function PartnerBadges() {
+  const { items, verified } = (await getCopy("home")).partners;
   return (
     <div className="pt-badges">
-      {partners.map((partner, index) => (
-        <Reveal
-          key={partner.name}
-          delay={index * 0.06}
-          className="pt-badge-wrap"
-        >
+      {items.map((partner, index) => (
+        <Reveal key={index} delay={index * 0.06} className="pt-badge-wrap">
           <div className="pt-badge">
             <div className="pt-plate">
               <Image
-                {...partner.logo}
+                src={partner.logo}
+                width={partner.width}
+                height={partner.height}
                 alt=""
-                unoptimized={partner.logo.src.endsWith(".svg")}
+                unoptimized={partner.logo.endsWith(".svg")}
               />
             </div>
             <div className="pt-name">
@@ -27,7 +26,7 @@ export function PartnerBadges() {
             </div>
             <div className="pt-verified">
               <CheckIcon width={10} height={10} />
-              VERIFIED
+              {verified}
             </div>
           </div>
         </Reveal>
@@ -36,19 +35,20 @@ export function PartnerBadges() {
   );
 }
 
-export function Partners() {
+export async function Partners() {
+  const copy = (await getCopy("home")).partners;
   return (
     <section className="pt" id="partners">
       <div className="vd-container">
         <div className="pt-head">
           <Reveal>
-            <p className="vd-eyebrow">(07) PARTNERS &amp; RECOGNITION</p>
+            <p className="vd-eyebrow">{copy.label}</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="vd-h2">
-              Certified on the platforms
+              {copy.title}
               <br />
-              <span className="vd-grad">your customers use.</span>
+              <span className="vd-grad">{copy.highlight}</span>
             </h2>
           </Reveal>
         </div>
@@ -57,9 +57,9 @@ export function Partners() {
           <PartnerBadges />
 
           <div className="pt-ratings">
-            {ratings.map((rating, index) => (
+            {copy.ratings.map((rating, index) => (
               <Reveal
-                key={rating.platform}
+                key={index}
                 delay={0.1 + index * 0.08}
                 className="pt-rating-wrap"
               >
@@ -70,9 +70,11 @@ export function Partners() {
                         className={`pt-rating-plate ${rating.wordmark ? "is-wide" : ""}`}
                       >
                         <Image
-                          {...rating.logo}
+                          src={rating.logo}
+                          width={rating.width}
+                          height={rating.height}
                           alt={rating.wordmark ? rating.platform : ""}
-                          unoptimized={rating.logo.src.endsWith(".svg")}
+                          unoptimized={rating.logo.endsWith(".svg")}
                         />
                       </span>
                       {!rating.wordmark && <span>{rating.platform}</span>}
@@ -107,14 +109,14 @@ export function Partners() {
         <Reveal className="pt-tech">
           <div className="pt-tech-label">
             <span aria-hidden="true" />
-            <p>ALSO BACKED BY &amp; BUILDING WITH</p>
+            <p>{copy.techLabel}</p>
             <span aria-hidden="true" />
           </div>
           <div className="pt-tech-logos">
-            {techLogos.map((logo) => (
-              <span key={logo.name}>
+            {copy.tech.map((logo, index) => (
+              <span key={index}>
                 <Image
-                  src={logo.src}
+                  src={logo.logo}
                   alt={logo.name}
                   width={logo.width}
                   height={40}

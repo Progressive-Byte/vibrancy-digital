@@ -1,16 +1,10 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/landing/reveal";
+import { getCopy } from "@/lib/cms";
+import type { Price } from "@/lib/service-pages";
 
-export type Price = {
-  title: string;
-  text: string;
-  price: string;
-  unit: string;
-  chips: string[];
-  badge?: string;
-};
-
-export function PriceCards({ prices }: { prices: Price[] }) {
+export async function PriceCards({ prices }: { prices: Price[] }) {
+  const { from } = (await getCopy("shared")).prices;
   return (
     <div className={`sp-prices ${prices.length === 3 ? "is-three" : ""}`}>
       {prices.map((item, index) => (
@@ -18,7 +12,7 @@ export function PriceCards({ prices }: { prices: Price[] }) {
           {item.badge && <span className="sp-price-badge">{item.badge}</span>}
           <h3>{item.title}</h3>
           <p>{item.text}</p>
-          <p className="sp-price-from">From</p>
+          <p className="sp-price-from">{from}</p>
           <p className="sp-price-value">
             <b>{item.price}</b> {item.unit}
           </p>
@@ -48,13 +42,7 @@ export function PolicyBar({
   );
 }
 
-export function ToolList({
-  label = "Works in",
-  tools,
-}: {
-  label?: string;
-  tools: string[];
-}) {
+export function ToolList({ label, tools }: { label: string; tools: string[] }) {
   return (
     <Reveal className="sp-tools">
       <p>{label}</p>

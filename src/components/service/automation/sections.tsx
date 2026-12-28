@@ -1,13 +1,9 @@
 import Image from "next/image";
 import { Reveal } from "@/components/landing/reveal";
-import {
-  automationInputs,
-  automationModels,
-  automationOutputs,
-  automationSteps,
-  type NodeColor,
-} from "@/lib/automation-page";
+import { getCopy } from "@/lib/cms";
+import { automationModels, type NodeColor } from "@/lib/automation-page";
 import { CaseStudy } from "../case-study";
+import type { Price } from "@/lib/service-pages";
 import { SectionHead } from "../section-head";
 import { Steps } from "../steps";
 import { LifecycleMap } from "./lifecycle-map";
@@ -18,8 +14,8 @@ import "./automation.css";
 function NodeList({ nodes }: { nodes: { name: string; color: NodeColor }[] }) {
   return (
     <ul>
-      {nodes.map((node) => (
-        <li key={node.name}>
+      {nodes.map((node, index) => (
+        <li key={index}>
           <i className={`au-dot is-${node.color}`} aria-hidden="true" />
           {node.name}
         </li>
@@ -28,21 +24,12 @@ function NodeList({ nodes }: { nodes: { name: string; color: NodeColor }[] }) {
   );
 }
 
-export function AutomationSystem() {
+export async function AutomationSystem() {
+  const copy = (await getCopy("automation")).system;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="What we build"
-          title="Data in."
-          highlight="Revenue out."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            We clean up what flows into your CRM, score it, and wire the actions
-            that turn users into paying customers — in the tools you already pay
-            for.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <Reveal className="au-system">
           <div>
             <Image
@@ -54,23 +41,24 @@ export function AutomationSystem() {
               unoptimized
             />
             <div className="au-in">
-              <h3 className="sp-label">Data in</h3>
-              <NodeList nodes={automationInputs} />
+              <h3 className="sp-label">{copy.inTitle}</h3>
+              <NodeList nodes={copy.inputs} />
             </div>
             <div className="au-crm">
-              <h3 className="sp-label">Your CRM</h3>
+              <h3 className="sp-label">{copy.crmTitle}</h3>
               <div>
-                <p>HubSpot&ensp;or&ensp;Customer.io</p>
-                <p>One source of truth</p>
+                <p>{copy.crmName}</p>
+                <p>{copy.crmText}</p>
                 <ul>
-                  <li>Clean data model</li>
-                  <li>Lead + product scoring</li>
+                  {copy.crmPoints.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
                 </ul>
               </div>
             </div>
             <div className="au-out">
-              <h3 className="sp-label">Actions out</h3>
-              <NodeList nodes={automationOutputs} />
+              <h3 className="sp-label">{copy.outTitle}</h3>
+              <NodeList nodes={copy.outputs} />
             </div>
           </div>
         </Reveal>
@@ -81,7 +69,8 @@ export function AutomationSystem() {
 
 /* ---------- Lifecycle map ---------- */
 
-export function AutomationMap() {
+export async function AutomationMap() {
+  const copy = (await getCopy("automation")).map;
   return (
     <section className="sp-section" id="lifecycle-map">
       <div className="vd-container">
@@ -94,18 +83,9 @@ export function AutomationMap() {
             height={700}
             unoptimized
           />
-          <SectionHead
-            label="The lifecycle map"
-            title="Every stage gets"
-            highlight="a goal and a number."
-          >
-            <p className="sp-side" style={{ maxWidth: 390 }}>
-              One goal, one play and one KPI for each stage — mapped for
-              sales-led and product-led teams.
-            </p>
-          </SectionHead>
-          <LifecycleMap />
-          <p className="sp-label">Sample map · Yours is built from your data</p>
+          <SectionHead {...copy} sideWidth={390} />
+          <LifecycleMap copy={copy} />
+          <p className="sp-label">{copy.note}</p>
         </div>
       </div>
     </section>
@@ -114,24 +94,13 @@ export function AutomationMap() {
 
 /* ---------- How it starts ---------- */
 
-export function AutomationStart() {
+export async function AutomationStart() {
+  const copy = (await getCopy("automation")).start;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead
-          label="How it starts"
-          title="Live in six weeks,"
-          highlight="better every month."
-        >
-          <p className="sp-side" style={{ maxWidth: 400 }}>
-            No rip-and-replace. We start in your existing portal and ship the
-            highest-value flows first.
-          </p>
-        </SectionHead>
-        <Steps steps={automationSteps}>
-          <b>Not included:</b> custom engineering inside your product. We write
-          the spec for your developers.
-        </Steps>
+        <SectionHead {...copy} sideWidth={400} />
+        <Steps {...copy} />
       </div>
     </section>
   );
@@ -139,27 +108,19 @@ export function AutomationStart() {
 
 /* ---------- Migration ---------- */
 
-export function AutomationMigration() {
+export async function AutomationMigration() {
+  const copy = (await getCopy("automation")).migration;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="Migration"
-          title="Switch platforms"
-          highlight="without losing data."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Moving to HubSpot or Customer.io? Both systems run side by side
-            until every number matches. Only then does the old one switch off.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <Reveal className="au-switch">
           <div className="au-switch-chart">
             <p className="au-overlap">
-              <span>Both run side by side</span>
+              <span>{copy.overlap}</span>
             </p>
             <div className="au-system-row">
-              <p>Old system</p>
+              <p>{copy.oldSystem}</p>
               <i aria-hidden="true" />
               <p className="au-switch-off">
                 <Image
@@ -169,15 +130,15 @@ export function AutomationMigration() {
                   height={14}
                   unoptimized
                 />
-                Numbers match → old one switches off
+                {copy.oldOff}
               </p>
             </div>
             <div className="au-system-row is-new">
-              <p>New system</p>
+              <p>{copy.newSystem}</p>
               <i aria-hidden="true" />
             </div>
           </div>
-          <p>You never lose a contact, an email or a report while you switch.</p>
+          <p>{copy.note}</p>
         </Reveal>
       </div>
     </section>
@@ -186,16 +147,26 @@ export function AutomationMigration() {
 
 /* ---------- Ways to work ---------- */
 
-export function AutomationModels() {
+/** The pictures belong to the models; their texts come from the dashboard. */
+export async function AutomationModels({ prices }: { prices: Price[] }) {
+  const [{ pricing }, shared] = await Promise.all([
+    getCopy("automation"),
+    getCopy("shared"),
+  ]);
+  const models = prices
+    .slice(0, automationModels.length)
+    .map((price, index) => ({ ...price, id: automationModels[index].id }));
   return (
     <ul className="au-models">
-      {automationModels.map((model, index) => (
+      {models.map((model, index) => (
         <li key={model.id} className={`is-${model.id}`}>
           {model.id === "migrate" && (
-            <p className="sp-label au-models-label">Switching platforms?</p>
+            <p className="sp-label au-models-label">{pricing.migrateLabel}</p>
           )}
           <Reveal className="au-model" delay={(index % 3) * 0.08}>
-            {model.badge && <span className="sp-price-badge">{model.badge}</span>}
+            {model.badge && (
+              <span className="sp-price-badge">{model.badge}</span>
+            )}
             <div className="au-model-top">
               <Image
                 src={`/images/automation/${model.id}.webp`}
@@ -204,7 +175,9 @@ export function AutomationModels() {
                 height={64}
               />
               <p>
-                <span className="sp-label">From · {model.unit}</span>
+                <span className="sp-label">
+                  {shared.prices.from} · {model.unit}
+                </span>
                 {model.price}
               </p>
             </div>
@@ -245,28 +218,21 @@ export function AutomationModels() {
 
 /* ---------- Proof ---------- */
 
-export function AutomationProof() {
+export async function AutomationProof() {
+  const copy = (await getCopy("automation")).proof;
   return (
     <CaseStudy
-      title="Lifecycle that"
-      highlight="moves revenue."
-      kind="Subscription · Lifecycle"
-      tags={["HubSpot", "Scoring", "Lifecycle"]}
+      {...copy}
       stageClass="sp-laptop-stage"
       stage={
         <Image
-          src="/images/automation/laptop.webp"
-          alt="Checkout page of an online shop shown on a laptop"
+          src={copy.image}
+          alt={copy.imageAlt}
           width={1400}
           height={901}
           sizes="(max-width: 1000px) 118vw, 777px"
         />
       }
-      value="−38%"
-      result="cost to acquire a customer"
-      text="Onboarding, failed-payment recovery and sales handoff flows, live 90 days and reported in revenue."
-      role="Who reviews your system"
-      note="Reviews every plan before it goes live."
     />
   );
 }

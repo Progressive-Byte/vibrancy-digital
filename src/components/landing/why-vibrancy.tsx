@@ -1,28 +1,26 @@
-import { comparisonRows } from "@/lib/content";
+import { getCopy } from "@/lib/cms";
 import { CheckIcon } from "./icons";
 import { Reveal } from "./reveal";
 import "./later-sections.css";
 
-export function WhyVibrancy() {
+export async function WhyVibrancy() {
+  const copy = (await getCopy("home")).difference;
   return (
     <section className="dif" id="difference">
       <div className="vd-container dif-inner">
         <div className="dif-left">
           <Reveal>
-            <p className="vd-eyebrow">(08) THE DIFFERENCE</p>
+            <p className="vd-eyebrow">{copy.label}</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="vd-h2 dif-title">
-              Not another
+              {copy.title}
               <br />
-              <span className="vd-grad">agency.</span>
+              <span className="vd-grad">{copy.highlight}</span>
             </h2>
           </Reveal>
           <Reveal delay={0.14}>
-            <p className="vd-body dif-copy">
-              We were built inside a software company. We understand products,
-              pricing, onboarding and churn — not just impressions and clicks.
-            </p>
+            <p className="vd-body dif-copy">{copy.text}</p>
           </Reveal>
         </div>
 
@@ -31,11 +29,11 @@ export function WhyVibrancy() {
             <span className="dif-highlight" aria-hidden="true" />
             <div className="dif-head">
               <span />
-              <span>Typical agency</span>
-              <span>Vibrancy Digital</span>
+              <span>{copy.typicalName}</span>
+              <span>{copy.ourName}</span>
             </div>
-            {comparisonRows.map((row) => (
-              <div className="dif-row" key={row.label}>
+            {copy.rows.map((row, index) => (
+              <div className="dif-row" key={index}>
                 <span className="dif-label">{row.label}</span>
                 <span className="dif-typical">
                   <i aria-hidden="true">✕</i>

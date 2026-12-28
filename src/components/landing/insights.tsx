@@ -1,72 +1,51 @@
-import { insights } from "@/lib/content";
-import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "./icons";
+import { getCopy, getSite } from "@/lib/cms";
+import Link from "next/link";
+import { ArrowRight } from "./icons";
+import { InsightCard } from "./insight-card";
 import { Reveal } from "./reveal";
 import "./later-sections.css";
 
-export function Insights() {
+export async function Insights() {
+  const [{ posts }, { insights: copy }] = await Promise.all([
+    getSite(),
+    getCopy("home"),
+  ]);
+  if (posts.length === 0) return null;
   return (
     <section className="ins" id="insights">
       <div className="vd-container">
         <div className="ins-head">
           <div>
             <Reveal>
-              <p className="vd-eyebrow">(11) INSIGHTS</p>
+              <p className="vd-eyebrow">{copy.label}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="vd-h2 ins-title">
-                Growth playbooks,
+                {copy.title}
                 <br />
-                <span className="vd-grad">straight from the work.</span>
+                <span className="vd-grad">{copy.highlight}</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.15}>
-            <a className="work-all" href="#contact">
-              Read all insights
+            <Link
+              className="work-all"
+              href={posts.some((post) => post.href) ? "/insights" : "#contact"}
+            >
+              {copy.button}
               <ArrowRight width={15} height={15} />
-            </a>
+            </Link>
           </Reveal>
         </div>
 
         <div className="ins-grid">
-          {insights.map((article, index) => (
+          {posts.slice(0, 3).map((article, index) => (
             <Reveal
               key={article.title}
               delay={index * 0.08}
               className="ins-cell"
             >
-              <a className="ins-card" href="#contact">
-                <div className="ins-cover">
-                  <div className="ins-cover-art">
-                    <Image
-                      src={article.cover}
-                      alt=""
-                      fill
-                      sizes="(max-width: 760px) 90vw, (max-width: 1000px) 45vw, 400px"
-                    />
-                  </div>
-                  <span className="ins-category">{article.category}</span>
-                  <span className="ins-hover-arrow">
-                    <ArrowUpRight width={16} height={16} />
-                  </span>
-                </div>
-                <div className="ins-body">
-                  <h3>{article.title}</h3>
-                  <div className="ins-meta">
-                    <Image
-                      src={article.photo}
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="ins-avatar"
-                    />
-                    <span>{article.author}</span>
-                    <i aria-hidden="true" />
-                    <span>{article.readTime}</span>
-                  </div>
-                </div>
-              </a>
+              <InsightCard article={article} />
             </Reveal>
           ))}
         </div>

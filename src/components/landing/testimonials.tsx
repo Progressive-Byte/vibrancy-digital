@@ -3,14 +3,21 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { testimonials } from "@/lib/content";
+import type { Site } from "@/lib/cms";
+import type { Copies } from "@/lib/copy";
 import { ArrowLeft, ArrowRight } from "./icons";
 import { Reveal } from "./reveal";
 import "./testimonials.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Testimonials() {
+export function Testimonials({
+  items: testimonials,
+  copy,
+}: {
+  items: Site["testimonials"];
+  copy: Copies["home"]["reviews"];
+}) {
   const [[index, direction], setState] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
@@ -24,7 +31,7 @@ export function Testimonials() {
   );
 
   useEffect(() => {
-    if (paused || reduce) return;
+    if (paused || reduce || count < 2) return;
     const id = window.setInterval(() => {
       setState(([current]) => [(current + 1) % count, 1]);
     }, 7000);
@@ -32,6 +39,7 @@ export function Testimonials() {
   }, [paused, reduce, count]);
 
   const active = testimonials[index];
+  if (!active) return null;
 
   return (
     <section className="tst" id="testimonials">
@@ -42,11 +50,11 @@ export function Testimonials() {
       <div className="vd-container">
         <div className="tst-head">
           <Reveal>
-            <p className="vd-eyebrow">(10) CLIENT WORDS</p>
+            <p className="vd-eyebrow">{copy.label}</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="vd-h2 tst-title">
-              Founders stay for the <span className="vd-grad">results.</span>
+              {copy.title} <span className="vd-grad">{copy.highlight}</span>
             </h2>
           </Reveal>
         </div>

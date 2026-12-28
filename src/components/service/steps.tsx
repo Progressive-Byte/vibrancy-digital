@@ -1,22 +1,23 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { Reveal } from "@/components/landing/reveal";
 
-export type Step = { when: string; title: string; text: string; image: string };
+type Step = { when: string; title: string; text: string; image: string };
 
 export function Steps({
-  steps,
-  children,
+  items,
+  noteLabel,
+  note,
 }: {
-  steps: Step[];
-  /** Short note under the steps. */
-  children?: ReactNode;
+  items: Step[];
+  /** Bold start of the short note under the steps. */
+  noteLabel: string;
+  note: string;
 }) {
   return (
     <>
       <ol className="sp-steps">
-        {steps.map((step, index) => (
-          <li key={step.title}>
+        {items.map((step, index) => (
+          <li key={index}>
             <Reveal delay={index * 0.08}>
               <Image src={step.image} alt="" width={104} height={104} />
               <p className="sp-step-when">{step.when}</p>
@@ -26,7 +27,21 @@ export function Steps({
           </li>
         ))}
       </ol>
-      {children && <p className="sp-steps-note">{children}</p>}
+      <StepsNote noteLabel={noteLabel} note={note} />
     </>
+  );
+}
+
+export function StepsNote({
+  noteLabel,
+  note,
+}: {
+  noteLabel: string;
+  note: string;
+}) {
+  return (
+    <p className="sp-steps-note">
+      <b>{noteLabel}</b> {note}
+    </p>
   );
 }

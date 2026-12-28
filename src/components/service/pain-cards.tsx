@@ -3,12 +3,10 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "@/components/landing/icons";
 import { Reveal } from "@/components/landing/reveal";
 
-export type Pain = {
+type Pain = {
   who: string;
   quote: string;
   fix: string;
-  /** Small drawing of the symptom, on a 216 × 166 canvas. */
-  art: ReactNode;
 };
 
 export function PainLines({ src }: { src: string }) {
@@ -27,17 +25,20 @@ export function PainLines({ src }: { src: string }) {
 export function PainCards({
   pains,
   fixLabel,
+  art,
 }: {
   pains: Pain[];
   fixLabel: string;
+  /** Small drawings of the symptoms, on a 216 × 166 canvas. */
+  art: { art: ReactNode }[];
 }) {
   return (
     <ul className="sp-pains">
       {pains.map((pain, index) => (
-        <li key={pain.who}>
+        <li key={index}>
           <Reveal className="sp-pain" delay={(index % 2) * 0.08}>
             <div className="sp-symptom" aria-hidden="true">
-              <div>{pain.art}</div>
+              <div>{art[index]?.art}</div>
             </div>
             <div className="sp-pain-text">
               <p className="sp-label">{pain.who}</p>

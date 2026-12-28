@@ -1,26 +1,20 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Reveal } from "@/components/landing/reveal";
-import {
-  saasFunnel,
-  saasPhases,
-  saasServices,
-  storeChanges,
-  storeShots,
-} from "@/lib/saas-page";
+import { getCopy } from "@/lib/cms";
+import { storeShots } from "@/lib/saas-page";
 import { CaseStudy } from "../case-study";
 import { CompareSlider } from "../compare-slider";
-import { type Pain, PainCards, PainLines } from "../pain-cards";
+import { PainCards, PainLines } from "../pain-cards";
 import { SectionHead } from "../section-head";
+import { StepsNote } from "../steps";
 import "./saas.css";
 
 /* ---------- The problem ---------- */
 
-const pains: Pain[] = [
+const painArt: { art: ReactNode }[] = [
   {
-    who: "Head of Growth · Subscription app",
-    quote: "“Our cost per install doubled. Revenue didn’t.”",
-    fix: "Apple Search Ads + creative testing",
     art: (
       <>
         <PainLines src="/images/strategy/spend-flat.svg" />
@@ -34,9 +28,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "Founder · Mobile app",
-    quote: "“People see our store page. They don’t install.”",
-    fix: "App store optimization",
     art: (
       <div className="sa-bars">
         <div>
@@ -51,9 +42,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "VP Growth · B2B SaaS",
-    quote: "“Trials are up. Paid conversions aren’t.”",
-    fix: "Onboarding & trial-to-paid",
     art: (
       <>
         <PainLines src="/images/strategy/spend-flat.svg" />
@@ -67,9 +55,6 @@ const pains: Pain[] = [
     ),
   },
   {
-    who: "CMO · SaaS & app",
-    quote: "“Every agency reports installs. Nobody reports payback.”",
-    fix: "One payback dashboard",
     art: (
       <div className="sa-report">
         <p className="sp-label">Agency report</p>
@@ -87,17 +72,13 @@ const pains: Pain[] = [
   },
 ];
 
-export function SaasProblems() {
+export async function SaasProblems() {
+  const copy = (await getCopy("saas")).problems;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead label="The problem" title="Sound" highlight="familiar?">
-          <p className="sp-side" style={{ maxWidth: 460 }}>
-            App and SaaS growth stalls between teams — paid, store and product
-            run separately. We run them as one funnel.
-          </p>
-        </SectionHead>
-        <PainCards pains={pains} fixLabel="We fix it with" />
+        <SectionHead {...copy} sideWidth={460} />
+        <PainCards {...copy} art={painArt} />
       </div>
     </section>
   );
@@ -105,31 +86,22 @@ export function SaasProblems() {
 
 /* ---------- The funnel ---------- */
 
-export function SaasFunnel() {
+export async function SaasFunnel() {
+  const copy = (await getCopy("saas")).funnel;
   return (
     <section className="sp-section is-close">
       <div className="vd-container">
-        <SectionHead
-          label="The funnel"
-          title="Every stage,"
-          highlight="one team."
-          center
-        >
-          <p className="sp-side">
-            Most app agencies stop at the install. We work every stage — and
-            show you where the biggest leak is before we spend a dollar.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} center />
         <Reveal className="sa-funnel">
           <div className="sa-funnel-top">
-            <p className="sp-label">Of every 1,000 store visitors</p>
-            <span>Example funnel</span>
+            <p className="sp-label">{copy.chartTitle}</p>
+            <span>{copy.chartTag}</span>
           </div>
           <div className="sa-funnel-chart">
             <ol>
-              {saasFunnel.map((stage) => (
+              {copy.items.map((stage, index) => (
                 <li
-                  key={stage.name}
+                  key={index}
                   className={stage.leak ? "is-leak" : ""}
                   style={{ "--bar": `${stage.bar}%` } as CSSProperties}
                 >
@@ -147,7 +119,7 @@ export function SaasFunnel() {
               unoptimized
             />
             <p className="sa-funnel-leak">
-              Biggest leak · 68% drop
+              {copy.leak}
               <Image
                 src="/images/saas/pointer.svg"
                 alt=""
@@ -158,11 +130,8 @@ export function SaasFunnel() {
             </p>
           </div>
           <div className="sa-funnel-first">
-            <p className="sp-label">What we do first</p>
-            <p>
-              Fix day-7 activation before buying more installs. Every install we
-              buy is then worth more.
-            </p>
+            <p className="sp-label">{copy.firstLabel}</p>
+            <p>{copy.first}</p>
           </div>
         </Reveal>
       </div>
@@ -172,23 +141,15 @@ export function SaasFunnel() {
 
 /* ---------- What we do ---------- */
 
-export function SaasServices() {
+export async function SaasServices() {
+  const copy = (await getCopy("saas")).services;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="What we do"
-          title="Six services,"
-          highlight="one funnel."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Each run by a specialist, and all reported against one number: what
-            it costs to win a paying user — and how fast you earn it back.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <ul className="sa-services">
-          {saasServices.map((item, index) => (
-            <li key={item.title}>
+          {copy.items.map((item, index) => (
+            <li key={index}>
               <Reveal className="sa-service" delay={(index % 3) * 0.08}>
                 <div className="sa-service-cover">
                   <Image
@@ -207,7 +168,7 @@ export function SaasServices() {
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                   <p className="sa-moves">
-                    Moves <b>{item.moves}</b>
+                    {copy.movesLabel} <b>{item.moves}</b>
                   </p>
                 </div>
               </Reveal>
@@ -275,20 +236,12 @@ function StorePage({ redesigned }: { redesigned?: boolean }) {
   );
 }
 
-export function SaasStoreListing() {
+export async function SaasStoreListing() {
+  const copy = (await getCopy("saas")).store;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="Store listing"
-          title="Same app."
-          highlight="Better first impression."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Most people decide in a few seconds of scrolling your store page. We
-            rewrite and redesign it, then A/B test every change.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <Reveal>
           <CompareSlider
             className="sa-compare"
@@ -299,8 +252,8 @@ export function SaasStoreListing() {
           />
         </Reveal>
         <ul className="sa-changes">
-          {storeChanges.map((change) => (
-            <li key={change.title}>
+          {copy.changes.map((change, index) => (
+            <li key={index}>
               <h3>
                 <Image
                   src="/images/saas/check.svg"
@@ -316,9 +269,8 @@ export function SaasStoreListing() {
           ))}
         </ul>
         <p className="sa-store-note">
-          Illustration using a fintech client’s real app screens. The
-          before-state is recreated for comparison.
-          <span> Drag the handle to compare.</span>
+          {copy.note}
+          <span> {copy.hint}</span>
         </p>
       </div>
     </section>
@@ -327,53 +279,38 @@ export function SaasStoreListing() {
 
 /* ---------- Proof ---------- */
 
-export function SaasProof() {
+export async function SaasProof() {
+  const copy = (await getCopy("saas")).proof;
   return (
     <CaseStudy
-      title="Unit economics,"
-      highlight="not vanity metrics."
-      kind="Fintech app · User acquisition"
-      tags={["ASO", "Search ads", "Creative"]}
+      {...copy}
       tagsOnTop
       stageClass="sa-case-stage"
       stage={
         <Image
-          src="/images/saas/case.webp"
-          alt="A fintech app open on a phone, showing a portfolio with three trading pairs"
+          src={copy.image}
+          alt={copy.imageAlt}
           fill
           sizes="(max-width: 1000px) 100vw, 780px"
         />
       }
-      value="−52%"
-      result="cost per install, first quarter"
-      text="Store listing rewritten and tested, search ads bid to payback, and fresh creative every week."
-      role="Who signs off your plan"
-      note="Reviews every UA plan before spend."
     />
   );
 }
 
 /* ---------- How we start ---------- */
 
-export function SaasStart() {
+export async function SaasStart() {
+  const copy = (await getCopy("saas")).start;
   return (
     <section className="sp-section is-tall" id="how-we-start">
       <div className="vd-container">
-        <SectionHead
-          label="How we start"
-          title="Fix the leaks first,"
-          highlight="then scale."
-        >
-          <p className="sp-side" style={{ maxWidth: 400 }}>
-            No long contracts. If the numbers aren’t moving by month three, you
-            can walk.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={400} />
         <Reveal className="sa-phases">
-          <p className="sp-label">Ad spend, by phase</p>
+          <p className="sp-label">{copy.chartTitle}</p>
           <ol>
-            {saasPhases.map((phase) => (
-              <li key={phase.title}>
+            {copy.items.map((phase, index) => (
+              <li key={index}>
                 <div className="sa-spend">
                   <span className={`sa-spend-tag ${phase.tone ?? ""}`}>
                     {phase.tag}
@@ -406,9 +343,7 @@ export function SaasStart() {
             ))}
           </ol>
         </Reveal>
-        <p className="sp-steps-note">
-          <b>Your time:</b> about 2 hours in week 1, then 30 minutes a week.
-        </p>
+        <StepsNote {...copy} />
       </div>
     </section>
   );

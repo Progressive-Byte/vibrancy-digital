@@ -1,23 +1,21 @@
-"use client";
-
 import Image from "next/image";
 import { Reveal } from "./reveal";
-import { clientLogos, positioning, stats } from "@/lib/content";
+import { getCopy, getSite } from "@/lib/cms";
+import { decimalsOf } from "@/lib/decimals";
 import { AnimatedCounter } from "./animated-counter";
 import "./intro-sections.css";
 
-export function LogoStrip() {
+export async function LogoStrip() {
+  const [{ logos }, copy] = await Promise.all([getSite(), getCopy("shared")]);
+  if (logos.length === 0) return null;
   return (
     <section className="ls" aria-label="Trusted by ambitious teams">
       <div className="vd-container">
         <Reveal>
-          <p className="ls-label">
-            TRUSTED BY AMBITIOUS TEAMS ACROSS TECH, RETAIL, TRAVEL &amp; PUBLIC
-            SECTOR
-          </p>
+          <p className="ls-label">{copy.logos.label}</p>
         </Reveal>
         <div className="ls-logos">
-          {clientLogos.map((logo, index) => (
+          {logos.map((logo, index) => (
             <Reveal key={logo.name} delay={index * 0.045} y={12}>
               <span className="ls-logo">
                 <Image
@@ -36,12 +34,16 @@ export function LogoStrip() {
   );
 }
 
-export function Positioning() {
+export async function Positioning() {
+  const [{ positioning, stats }, copy] = await Promise.all([
+    getSite(),
+    getCopy("home"),
+  ]);
   return (
     <section className="pos" id="why">
       <div className="vd-container">
         <Reveal>
-          <p className="vd-eyebrow">{positioning.label}</p>
+          <p className="vd-eyebrow">{copy.why.label}</p>
         </Reveal>
         <Reveal delay={0.08} y={30}>
           <p className="pos-statement">
@@ -58,7 +60,6 @@ export function Positioning() {
         </Reveal>
         <div className="pos-stats">
           {stats.map((stat, index) => {
-            const decimals = "decimals" in stat ? (stat.decimals ?? 0) : 0;
             return (
               <Reveal
                 key={stat.caption}
@@ -69,7 +70,7 @@ export function Positioning() {
                   <AnimatedCounter
                     value={stat.value}
                     suffix={stat.suffix}
-                    decimals={decimals}
+                    decimals={decimalsOf(stat.value)}
                   />
                 </div>
                 <div className="pos-stat-caption">{stat.caption}</div>

@@ -2,23 +2,31 @@ import type { ReactNode } from "react";
 import { Reveal } from "@/components/landing/reveal";
 import "./timeline.css";
 
-export type TimelineStep = {
-  when: string;
-  title: string;
-  text: string;
+type TimelineStep = { when: string; title: string; text: string };
+
+export type TimelineArt = {
   /** Decorative picture above the line. */
   art: ReactNode;
   artClass?: string;
 };
 
-export function Timeline({ steps }: { steps: TimelineStep[] }) {
+export function Timeline({
+  steps,
+  art,
+}: {
+  steps: TimelineStep[];
+  art: TimelineArt[];
+}) {
   return (
     <ol className="sp-timeline">
       {steps.map((step, index) => (
-        <li key={step.title}>
+        <li key={index}>
           <Reveal delay={index * 0.08}>
-            <div className={`sp-art ${step.artClass ?? ""}`} aria-hidden="true">
-              {step.art}
+            <div
+              className={`sp-art ${art[index]?.artClass ?? ""}`}
+              aria-hidden="true"
+            >
+              {art[index]?.art}
             </div>
           </Reveal>
           <div className="sp-timeline-text">

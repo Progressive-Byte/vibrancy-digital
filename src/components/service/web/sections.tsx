@@ -1,35 +1,23 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Reveal } from "@/components/landing/reveal";
-import {
-  webChanges,
-  webMigration,
-  webParts,
-  webSites,
-} from "@/lib/web-page";
+import { getCopy } from "@/lib/cms";
 import { BrowserFrame } from "../browser-frame";
 import { CaseStudy } from "../case-study";
 import { CompareSlider } from "../compare-slider";
 import { SectionHead } from "../section-head";
-import { Timeline, type TimelineStep } from "../timeline";
+import { StepsNote } from "../steps";
+import { Timeline, type TimelineArt } from "../timeline";
 import "./web.css";
 
 /* ---------- What we build ---------- */
 
-export function WebBuild() {
+export async function WebBuild() {
+  const copy = (await getCopy("web")).build;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="What we build"
-          title="Every page,"
-          highlight="built to convert."
-        >
-          <p className="sp-side" style={{ maxWidth: 450 }}>
-            Strategy, copy, design and development under one roof — so your site
-            launches as one thing, not five hand-offs.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={450} />
         <div className="we-build">
           <Reveal className="we-map">
             <div>
@@ -42,14 +30,12 @@ export function WebBuild() {
                   sizes="(max-width: 1000px) 80vw, 600px"
                 />
               </BrowserFrame>
-              {webParts.map((part, index) => (
+              {copy.items.map((part, index) => (
                 <span
-                  key={part.title}
+                  key={index}
                   className="we-pin"
                   aria-hidden="true"
-                  style={
-                    { "--px": part.x, "--py": part.y } as CSSProperties
-                  }
+                  style={{ "--px": part.x, "--py": part.y } as CSSProperties}
                 >
                   {index + 1}
                 </span>
@@ -57,8 +43,8 @@ export function WebBuild() {
             </div>
           </Reveal>
           <ol className="we-parts">
-            {webParts.map((part) => (
-              <li key={part.title}>
+            {copy.items.map((part, index) => (
+              <li key={index}>
                 <h3>{part.title}</h3>
                 <p>{part.text}</p>
               </li>
@@ -166,20 +152,12 @@ function OldSite() {
   );
 }
 
-export function WebCompare() {
+export async function WebCompare() {
+  const copy = (await getCopy("web")).compare;
   return (
     <section className="sp-section" id="before-after">
       <div className="vd-container">
-        <SectionHead
-          label="Before / after"
-          title="Same company."
-          highlight="A site that sells."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            Drag the handle to compare. Same business, rebuilt around the
-            product, the pages buyers check and one clear path to a demo.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <Reveal>
           <CompareSlider
             className="we-compare"
@@ -199,12 +177,12 @@ export function WebCompare() {
         </Reveal>
         <div className="we-changes">
           <p className="we-result">
-            <b>+184%</b>
-            demo requests after relaunch
+            <b>{copy.result}</b>
+            {copy.resultLabel}
           </p>
           <ul>
-            {webChanges.map((change) => (
-              <li key={change.title}>
+            {copy.changes.map((change, index) => (
+              <li key={index}>
                 <h3>
                   <Image
                     src="/images/saas/check.svg"
@@ -220,10 +198,7 @@ export function WebCompare() {
             ))}
           </ul>
         </div>
-        <p className="we-note">
-          Illustration based on a fintech client relaunch. The before-state is
-          recreated for comparison.
-        </p>
+        <p className="we-note">{copy.note}</p>
       </div>
     </section>
   );
@@ -231,14 +206,10 @@ export function WebCompare() {
 
 /* ---------- How we build ---------- */
 
-const ART_SIZES =
-  "(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 360px";
+const ART_SIZES = "(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 360px";
 
-const buildSteps: TimelineStep[] = [
+const buildArt: TimelineArt[] = [
   {
-    when: "Weeks 1–2",
-    title: "Discover",
-    text: "Goals, audience, sitemap and content plan.",
     artClass: "we-art",
     art: (
       <>
@@ -248,9 +219,6 @@ const buildSteps: TimelineStep[] = [
     ),
   },
   {
-    when: "Weeks 3–5",
-    title: "Design",
-    text: "Homepage first, then every template.",
     artClass: "we-art",
     art: (
       <>
@@ -260,9 +228,6 @@ const buildSteps: TimelineStep[] = [
     ),
   },
   {
-    when: "Weeks 6–9",
-    title: "Build",
-    text: "Reusable blocks in your CMS, tested everywhere.",
     artClass: "we-art is-staging",
     art: (
       <>
@@ -280,9 +245,6 @@ const buildSteps: TimelineStep[] = [
     ),
   },
   {
-    when: "Week 10 →",
-    title: "Launch",
-    text: "Redirects, tracking and a launch-day check.",
     artClass: "we-art is-live-site",
     art: (
       <>
@@ -293,25 +255,14 @@ const buildSteps: TimelineStep[] = [
   },
 ];
 
-export function WebProcess() {
+export async function WebProcess() {
+  const copy = (await getCopy("web")).process;
   return (
     <section className="sp-section is-tall">
       <div className="vd-container">
-        <SectionHead
-          label="How we build"
-          title="Ten weeks,"
-          highlight="start to launch."
-        >
-          <p className="sp-side" style={{ maxWidth: 400 }}>
-            A typical marketing site takes 8–12 weeks. Here’s what happens, week
-            by week.
-          </p>
-        </SectionHead>
-        <Timeline steps={buildSteps} />
-        <p className="sp-steps-note">
-          <b>Included:</b> copy, design, build, CMS setup, tracking and
-          migration.
-        </p>
+        <SectionHead {...copy} sideWidth={400} />
+        <Timeline steps={copy.items} art={buildArt} />
+        <StepsNote {...copy} />
       </div>
     </section>
   );
@@ -319,26 +270,18 @@ export function WebProcess() {
 
 /* ---------- Migration ---------- */
 
-export function WebMigration() {
+export async function WebMigration() {
+  const copy = (await getCopy("web")).migration;
   return (
     <section className="sp-section">
       <div className="vd-container">
-        <SectionHead
-          label="Migration"
-          title="Relaunch without"
-          highlight="losing rankings."
-        >
-          <p className="sp-side" style={{ maxWidth: 440 }}>
-            The biggest fear in any redesign. Here’s how we keep your rankings
-            flat through launch day.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={440} />
         <Reveal className="we-migration">
           <div className="we-migration-top">
-            <p className="sp-label">Google rankings through a relaunch</p>
+            <p className="sp-label">{copy.chartTitle}</p>
             <ul>
-              <li>With us: rankings hold</li>
-              <li>Typical rushed relaunch</li>
+              <li>{copy.withUs}</li>
+              <li>{copy.withOthers}</li>
             </ul>
           </div>
           <div className="we-chart">
@@ -350,11 +293,11 @@ export function WebMigration() {
               height={220}
               unoptimized
             />
-            <span className="sp-dark-tag">Launch day</span>
+            <span className="sp-dark-tag">{copy.launch}</span>
           </div>
           <ol>
-            {webMigration.map((step) => (
-              <li key={step.when}>
+            {copy.items.map((step, index) => (
+              <li key={index}>
                 <p className={`sp-label ${step.current ? "is-now" : ""}`}>
                   {step.when}
                 </p>
@@ -363,8 +306,8 @@ export function WebMigration() {
             ))}
           </ol>
           <p className="we-rule">
-            <span className="sp-label is-now">Our rule</span>
-            Nothing goes live until you sign off the redirect map.
+            <span className="sp-label is-now">{copy.ruleLabel}</span>
+            {copy.rule}
           </p>
         </Reveal>
       </div>
@@ -374,22 +317,15 @@ export function WebMigration() {
 
 /* ---------- Selected sites ---------- */
 
-export function WebSites() {
+export async function WebSites() {
+  const copy = (await getCopy("web")).sites;
   return (
     <section className="sp-section is-close">
       <div className="vd-container">
-        <SectionHead
-          label="Selected sites"
-          title="Real sites,"
-          highlight="live today."
-        >
-          <p className="sp-side" style={{ maxWidth: 470 }}>
-            A few of the sites we’ve designed and built — from fintech to food.
-          </p>
-        </SectionHead>
+        <SectionHead {...copy} sideWidth={470} />
         <ul className="we-sites">
-          {webSites.map((site, index) => (
-            <li key={site.name}>
+          {copy.items.map((site, index) => (
+            <li key={index}>
               <Reveal delay={(index % 3) * 0.08}>
                 <div className="we-site">
                   <Image
@@ -416,28 +352,21 @@ export function WebSites() {
 
 /* ---------- Proof ---------- */
 
-export function WebProof() {
+export async function WebProof() {
+  const copy = (await getCopy("web")).proof;
   return (
     <CaseStudy
-      title="Sites that"
-      highlight="book more demos."
-      kind="Fintech · Website relaunch"
-      tags={["Web design", "CRO", "SEO"]}
+      {...copy}
       tagsOnTop
       stageClass="we-stage"
       stage={
         <Image
-          src="/images/web/case.webp"
-          alt="Home page of Soll, a corporate card company, after the relaunch"
+          src={copy.image}
+          alt={copy.imageAlt}
           fill
           sizes="(max-width: 1000px) 100vw, 667px"
         />
       }
-      value="+184%"
-      result="demo requests after relaunch"
-      text="Product-first story, pricing and comparison pages, and one short demo form on every page."
-      role="Who signs off your site"
-      note="Reviews every design before build."
     />
   );
 }

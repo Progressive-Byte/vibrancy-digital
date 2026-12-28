@@ -2,17 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import type { Copies } from "@/lib/copy";
 import { ArrowUpRight } from "./icons";
 import { Magnetic } from "./magnetic";
 import "./hero.css";
-
-const FACE_SRC = [
-  "/images/people/alli.jpg",
-  "/images/people/roderick.png",
-  "/images/people/screen-shot.png",
-  "/images/people/talisha.jpeg",
-  "/images/people/amy.png",
-];
 
 const G: Record<string, [string, string, string]> = {
   blue: ["linear-gradient(135deg,#2F5BFF,#19A7F0)", "rgba(47,91,255,.6)", "#2F5BFF"],
@@ -119,7 +112,7 @@ type Tile = {
 
 type TileEl = HTMLDivElement & { _T?: Tile };
 
-export function Hero() {
+export function Hero({ copy }: { copy: Copies["home"]["hero"] }) {
   const [revealed, setRevealed] = useState(false);
 
   const fieldRef = useRef<HTMLDivElement>(null);
@@ -935,48 +928,37 @@ export function Hero() {
           <div className="vh-copy hero-copy">
             <div className="vh-eyebrow">
               <i aria-hidden="true" />
-              <span className="vh-eb-long">
-                GROWTH MARKETING FOR SAAS, APPS &amp; SOFTWARE
-              </span>
-              <span className="vh-eb-short">
-                GROWTH MARKETING FOR SAAS &amp; APPS
-              </span>
+              <span className="vh-eb-long">{copy.tag}</span>
+              <span className="vh-eb-short">{copy.tagShort}</span>
             </div>
             <h1>
-              <span className="vh-l">We make digital products</span>{" "}
-              <span className="vh-l vh-g">impossible to ignore.</span>
+              <span className="vh-l">{copy.title}</span>{" "}
+              <span className="vh-l vh-g">{copy.highlight}</span>
             </h1>
             <p className="vh-sub">
-              <span className="vh-sub-long">
-                Vibrancy Digital is the growth partner for SaaS, apps and
-                software companies. SEO, paid ads, content and AI search
-                visibility — run as one engine and measured in revenue.
-              </span>
-              <span className="vh-sub-short">
-                SEO, paid ads, content and AI search — run as one growth engine
-                for SaaS and apps, and measured in revenue.
-              </span>
+              <span className="vh-sub-long">{copy.lead}</span>
+              <span className="vh-sub-short">{copy.leadShort}</span>
             </p>
             <div className="vh-lower">
               <div className="vh-ctas">
                 <Magnetic strength={8}>
                   <a className="vd-btn vd-btn-primary" href="#contact">
-                    Get your free growth audit
+                    {copy.button}
                     <ArrowUpRight width={16} height={16} />
                   </a>
                 </Magnetic>
                 <a className="vd-btn vd-btn-ghost" href="#work">
-                  See our work
+                  {copy.secondButton}
                   <ArrowUpRight width={16} height={16} />
                 </a>
               </div>
               <div className="vh-proof">
                 <div className="vh-faces">
-                  {FACE_SRC.map((src) => (
+                  {copy.faces.map(({ photo }, index) => (
                     <Image
-                      key={src}
+                      key={index}
                       className="vh-face"
-                      src={src}
+                      src={photo}
                       width={44}
                       height={44}
                       alt=""
@@ -985,8 +967,8 @@ export function Hero() {
                   ))}
                 </div>
                 <div className="vh-rating">
-                  <b>★★★★★ 4.9/5</b>
-                  <span>from 120+ founders</span>
+                  <b>{copy.rating}</b>
+                  <span>{copy.ratingText}</span>
                 </div>
               </div>
             </div>
@@ -996,11 +978,11 @@ export function Hero() {
 
           <div className="vh-proof vh-proof-m">
             <div className="vh-faces">
-              {FACE_SRC.map((src) => (
+              {copy.faces.map(({ photo }, index) => (
                 <Image
-                  key={src}
+                  key={index}
                   className="vh-face"
-                  src={src}
+                  src={photo}
                   width={44}
                   height={44}
                   alt=""
@@ -1009,8 +991,8 @@ export function Hero() {
               ))}
             </div>
             <div className="vh-rating">
-              <b>★★★★★ 4.9/5</b>
-              <span>from 120+ founders</span>
+              <b>{copy.rating}</b>
+              <span>{copy.ratingText}</span>
             </div>
           </div>
         </section>

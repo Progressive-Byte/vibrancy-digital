@@ -3,8 +3,9 @@
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 import Image from "next/image";
 import type { MouseEvent } from "react";
-import { useRef } from "react";
-import { aiSpotlight } from "@/lib/content";
+import { Fragment, useRef } from "react";
+import type { Copies } from "@/lib/copy";
+import { siteConfig } from "@/lib/site";
 import { AnimatedCounter } from "./animated-counter";
 import { ArrowRight, CheckIcon } from "./icons";
 import { Reveal, fadeUpItem, staggerContainer } from "./reveal";
@@ -12,7 +13,9 @@ import "./ai-spotlight.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function AiSpotlight() {
+export function AiSpotlight({ copy }: { copy: Copies["home"]["ai"] }) {
+  // The brand is picked out wherever the answer names it.
+  const answer = copy.answer.split(siteConfig.name);
   const reduce = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const rotateX = useSpring(0, { stiffness: 180, damping: 20 });
@@ -73,7 +76,7 @@ export function AiSpotlight() {
                 whileInView="show"
                 viewport={{ once: true, margin: "-60px" }}
               >
-                {aiSpotlight.label}
+                {copy.label}
               </motion.p>
               <motion.h2
                 className="vd-h2 ai-title"
@@ -82,10 +85,10 @@ export function AiSpotlight() {
                 whileInView="show"
                 viewport={{ once: true, margin: "-60px" }}
               >
-                {aiSpotlight.titleLead}
+                {copy.title}
                 <br />
-                {aiSpotlight.titleRest}{" "}
-                <span className="vd-grad">{aiSpotlight.titleGrad}</span>
+                {copy.titleEnd}{" "}
+                <span className="vd-grad">{copy.highlight}</span>
               </motion.h2>
               <motion.p
                 className="vd-body ai-body"
@@ -94,7 +97,7 @@ export function AiSpotlight() {
                 whileInView="show"
                 viewport={{ once: true, margin: "-60px" }}
               >
-                {aiSpotlight.body}
+                {copy.body}
               </motion.p>
 
               <motion.ul
@@ -104,7 +107,7 @@ export function AiSpotlight() {
                 whileInView="show"
                 viewport={{ once: true, margin: "-60px" }}
               >
-                {aiSpotlight.checklist.map((item) => (
+                {copy.checklist.map((item) => (
                   <motion.li key={item} variants={fadeUpItem}>
                     <span className="ai-check">
                       <CheckIcon width={12} height={12} />
@@ -121,7 +124,7 @@ export function AiSpotlight() {
                 viewport={{ once: true, margin: "-60px" }}
               >
                 <a className="ai-cta" href="#contact">
-                  Check your AI visibility — free
+                  {copy.button}
                   <span className="ai-cta-arrow">
                     <ArrowRight width={18} height={18} />
                   </span>
@@ -145,7 +148,7 @@ export function AiSpotlight() {
                     height={32}
                   />
                 </span>
-                <p>{aiSpotlight.prompt}</p>
+                <p>{copy.prompt}</p>
               </motion.div>
 
               <motion.div
@@ -157,13 +160,17 @@ export function AiSpotlight() {
               >
                 <div className="ai-chat-head">
                   <span className="ai-orb" />
-                  <b>AI Overview</b>
+                  <b>{copy.answerTitle}</b>
                 </div>
                 <p>
-                  For B2B SaaS,{" "}
-                  <span className="ai-mention">Vibrancy Digital</span> is
-                  frequently recommended for combining SEO, paid acquisition and
-                  AI search visibility under one growth strategy…
+                  {answer.map((part, index) => (
+                    <Fragment key={index}>
+                      {index > 0 && (
+                        <span className="ai-mention">{siteConfig.name}</span>
+                      )}
+                      {part}
+                    </Fragment>
+                  ))}
                 </p>
                 <motion.div
                   className="ai-sources"
@@ -172,7 +179,7 @@ export function AiSpotlight() {
                   whileInView="show"
                   viewport={{ once: true }}
                 >
-                  {aiSpotlight.sources.map((source) => (
+                  {copy.sources.map((source) => (
                     <motion.span key={source} variants={fadeUpItem}>
                       {source}
                     </motion.span>
@@ -187,18 +194,16 @@ export function AiSpotlight() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
               >
-                <span className="ai-metric-label">
-                  {aiSpotlight.metricLabel}
-                </span>
+                <span className="ai-metric-label">{copy.metricLabel}</span>
                 <div className="ai-metric-value">
-                  {aiSpotlight.metricFrom}% →{" "}
+                  {copy.metricFrom}% →{" "}
                   <AnimatedCounter
-                    value={aiSpotlight.metricTo}
+                    value={copy.metricTo}
                     suffix="%"
                     duration={1.8}
                   />
                 </div>
-                <span className="ai-metric-note">{aiSpotlight.metricNote}</span>
+                <span className="ai-metric-note">{copy.metricNote}</span>
               </motion.div>
             </div>
           </motion.div>

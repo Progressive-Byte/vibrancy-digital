@@ -2,49 +2,11 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import type { Copies } from "@/lib/copy";
 import { useMediaQuery } from "@/lib/use-media-query";
 import "./process.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-const STEPS = [
-  {
-    n: "01",
-    time: "Week 1",
-    title: "Growth audit",
-    m: 1.0,
-    line: "We find exactly where your growth is leaking.",
-    num: "3",
-    lbl: "quick wins to act on",
-  },
-  {
-    n: "02",
-    time: "Weeks 2–3",
-    title: "Strategy & roadmap",
-    m: 1.4,
-    line: "A 90-day plan, agreed before we spend a dollar.",
-    num: "90",
-    lbl: "day roadmap",
-  },
-  {
-    n: "03",
-    time: "Week 4",
-    title: "Launch",
-    m: 2.2,
-    line: "Campaigns go live on a dashboard you can watch.",
-    num: "30",
-    lbl: "days to live campaigns",
-  },
-  {
-    n: "04",
-    time: "Ongoing",
-    title: "Optimize & scale",
-    m: 4.2,
-    line: "We double down on what wins, every week.",
-    num: "4.2x",
-    lbl: "avg. return on ad spend",
-  },
-];
 
 const BY = 640;
 const CX = [40, 232, 424, 616];
@@ -96,7 +58,12 @@ type Particle = {
   sp: number;
 };
 
-export function ProcessStaircase() {
+export function ProcessStaircase({
+  copy,
+}: {
+  copy: Copies["home"]["process"];
+}) {
+  const { steps, end } = copy;
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const ambRef = useRef<HTMLDivElement>(null);
@@ -350,7 +317,7 @@ export function ProcessStaircase() {
         const mult = multRefs.current[k];
         if (mult) {
           mult.textContent =
-            lerp(k === 0 ? 1 : STEPS[k - 1].m, STEPS[k].m, e).toFixed(1) + "x";
+            lerp(k === 0 ? 1 : steps[k - 1].growth, steps[k].growth, e).toFixed(1) + "x";
           mult.style.opacity = h > 90 ? "1" : "0";
         }
         const tit = titleRefs.current[k];
@@ -453,10 +420,10 @@ export function ProcessStaircase() {
 
         <div className="st-stage">
           <div className="st-head">
-            <span className="vd-eyebrow">(06) HOW WE WORK</span>
+            <span className="vd-eyebrow">{copy.label}</span>
             <h2>
-              From first call to{" "}
-              <span className="st-grad">compounding growth.</span>
+              {copy.title}{" "}
+              <span className="st-grad">{copy.highlight}</span>
             </h2>
           </div>
 
@@ -606,16 +573,16 @@ export function ProcessStaircase() {
                 <span className="st-step st-mono">
                   {step === 4 ? (
                     <>
-                      <b>All 4 steps</b> · Your turn
+                      <b>{end.step}</b> · {end.stepNote}
                     </>
                   ) : (
                     <>
-                      <b>Step {STEPS[step].n}</b> · {STEPS[step].time}
+                      <b>Step {`0${step + 1}`}</b> · {steps[step].time}
                     </>
                   )}
                 </span>
                 <span className="st-dots" aria-hidden="true">
-                  {STEPS.map((_, k) => (
+                  {steps.map((_, k) => (
                     <i
                       key={k}
                       className={step >= 4 || k < step ? "done" : k === step ? "on" : ""}
@@ -634,15 +601,15 @@ export function ProcessStaircase() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.35, ease: EASE }}
                   >
-                    <h3>Step one is on us.</h3>
+                    <h3>{end.title}</h3>
                     <p className="st-line">
-                      A free growth audit with your three quickest wins.
+                      {end.text}
                     </p>
                     <a className="st-btn" href="#contact">
-                      Get your free audit <i>→</i>
+                      {end.button} <i>→</i>
                     </a>
                     <p className="st-fine">
-                      Delivered in 48 hours · No obligation
+                      {end.note}
                     </p>
                   </motion.div>
                 ) : (
@@ -654,11 +621,11 @@ export function ProcessStaircase() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.3, ease: EASE }}
                   >
-                    <h3>{STEPS[step].title}</h3>
-                    <p className="st-line">{STEPS[step].line}</p>
+                    <h3>{steps[step].title}</h3>
+                    <p className="st-line">{steps[step].text}</p>
                     <div className="st-stat">
-                      <b>{STEPS[step].num}</b>
-                      <span>{STEPS[step].lbl}</span>
+                      <b>{steps[step].value}</b>
+                      <span>{steps[step].valueLabel}</span>
                     </div>
                   </motion.div>
                 )}
@@ -667,7 +634,7 @@ export function ProcessStaircase() {
 
             <div ref={cueRef} className="st-cue">
               <span className="st-mouse" />
-              Scroll to build the staircase
+              {copy.scrollHint}
             </div>
           </div>
 
@@ -677,7 +644,7 @@ export function ProcessStaircase() {
               viewBox="0 0 900 720"
               preserveAspectRatio="xMidYMax meet"
               role="img"
-              aria-label="Growth chart: four steps rising 1.0x, 1.4x, 2.2x and 4.2x"
+              aria-label={`Growth chart, four steps: ${steps.map((s) => `${s.growth.toFixed(1)}x`).join(", ")}`}
             >
               <defs>
                 <linearGradient id="st-deep" x1="0" y1="0" x2="0" y2="1">
@@ -738,7 +705,7 @@ export function ProcessStaircase() {
                     floodOpacity="0.3"
                   />
                 </filter>
-                {STEPS.map((_, i) => (
+                {steps.map((_, i) => (
                   <clipPath key={i} id={`st-clip-${i}`}>
                     <rect
                       ref={(el) => {
@@ -775,8 +742,8 @@ export function ProcessStaircase() {
               />
 
               <g>
-                {STEPS.map((s, i) => (
-                  <g key={s.n}>
+                {steps.map((s, i) => (
+                  <g key={i}>
                     <rect
                       ref={(el) => {
                         ghostRefs.current[i] = el;
@@ -821,7 +788,7 @@ export function ProcessStaircase() {
                         textAnchor="end"
                         className="st-mult"
                       >
-                        {s.m.toFixed(1)}x
+                        {s.growth.toFixed(1)}x
                       </text>
                       <text
                         ref={(el) => {
@@ -888,7 +855,7 @@ export function ProcessStaircase() {
 
         <div ref={holdRef} className="st-hold">
           <span className="st-mouse" />
-          Keep scrolling to continue
+          {copy.continueHint}
         </div>
         <canvas ref={canvasRef} className="st-dust" aria-hidden="true" />
       </div>
